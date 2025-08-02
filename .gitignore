@@ -1,0 +1,4 @@
+.env
+myenv/
+db.sqlite3
+.idea/

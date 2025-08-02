@@ -21,4 +21,5 @@ from django.urls import path, include   # <-- include ko import karo
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('accounts.urls')),  # <-- Yeh line add karo
+    
 ]

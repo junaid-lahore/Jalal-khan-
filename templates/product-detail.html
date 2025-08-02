@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - GlobalMart</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <div class="bg-dark text-white py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <small class="me-4">📞 24/7 Customer Support: +1-800-SHOP-NOW</small>
+                    <small>🚚 Free shipping on orders over $50</small>
+                </div>
+                <div class="col-md-4 text-end">
+                    <small class="me-2">Follow us:</small>
+                    <a href="#" class="text-white me-2">📘</a>
+                    <a href="#" class="text-white me-2">🐦</a>
+                    <a href="#" class="text-white">📷</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="bg-white border-bottom sticky-top">
+        <div class="container">
+            <div class="row align-items-center py-3">
+                <!-- Logo -->
+                <div class="col-md-3">
+                    <a href="index.html" class="text-decoration-none d-flex align-items-center">
+                        <div class="bg-gradient rounded p-2 me-3" style="background: linear-gradient(45deg, #2563eb, #9333ea);">
+                            <i class="bi bi-box text-white fs-4"></i>
+                        </div>
+                        <div>
+                            <h1 class="h3 mb-0 text-dark">GlobalMart</h1>
+                            <small class="text-muted">Shop Worldwide</small>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search products..." id="searchInput">
+                        <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Actions -->
+                <div class="col-md-3">
+                    <div class="d-flex justify-content-end align-items-center">
+                        <a href="wishlist.html" class="btn btn-outline-secondary btn-sm me-2">
+                            <i class="bi bi-heart"></i>
+                        </a>
+                        <a href="cart.html" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-cart"></i>
+                            <span id="cartCount" class="badge bg-primary ms-1">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="container mt-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="electronics.html">Electronics</a></li>
+            <li class="breadcrumb-item"><a href="electronics.html">Headphones</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Premium Wireless Headphones</li>
+        </ol>
+    </nav>
+
+    <!-- Product Detail -->
+    <section class="container my-5">
+        <div class="row">
+            <!-- Product Images -->
+            <div class="col-lg-6">
+                <div class="product-images">
+                    <div class="main-image mb-3">
+                        <img id="mainProductImage" src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600&h=600&fit=crop&auto=format" 
+                             alt="Premium Wireless Headphones" class="img-fluid rounded-4 shadow-sm w-100" style="height: 500px; object-fit: cover;">
+                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-danger fs-6 px-3 py-2">50% OFF</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Thumbnail Images -->
+                    <div class="row g-2">
+                        <div class="col-3">
+                            <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=200&h=200&fit=crop&auto=format" 
+                                 alt="View 1" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;"
+                                 onclick="changeMainImage(this.src)">
+                        </div>
+                        <div class="col-3">
+                            <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=200&h=200&fit=crop&auto=format" 
+                                 alt="View 2" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;"
+                                 onclick="changeMainImage(this.src)">
+                        </div>
+                        <div class="col-3">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&h=200&fit=crop&auto=format" 
+                                 alt="View 3" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;"
+                                 onclick="changeMainImage(this.src)">
+                        </div>
+                        <div class="col-3">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200&h=200&fit=crop&auto=format" 
+                                 alt="View 4" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;"
+                                 onclick="changeMainImage(this.src)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-lg-6">
+                <div class="product-info ps-lg-4">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="badge bg-primary me-2">Best Seller</span>
+                        <span class="badge bg-success">Free Shipping</span>
+                    </div>
+                    
+                    <h1 class="h2 fw-bold mb-3">Premium Wireless Headphones</h1>
+                    
+                    <!-- Rating -->
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="text-warning me-2">
+                            ★★★★★
+                        </div>
+                        <span class="fw-bold">4.8</span>
+                        <span class="text-muted ms-2">(2,547 reviews)</span>
+                        <a href="#reviews" class="text-decoration-none ms-3">See all reviews</a>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="price-section mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="display-6 fw-bold text-primary me-3">$49.99</span>
+                            <span class="h4 text-muted text-decoration-line-through">$99.99</span>
+                            <span class="badge bg-danger ms-2">50% OFF</span>
+                        </div>
+                        <p class="text-success mb-0">
+                            <i class="bi bi-truck"></i> Free shipping on this item
+                        </p>
+                        <p class="text-info mb-0">
+                            <i class="bi bi-clock"></i> Only 23 left in stock - order soon
+                        </p>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div class="features mb-4">
+                        <h5 class="fw-bold">Key Features:</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle text-success me-2"></i> Active Noise Cancellation</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i> 30-hour Battery Life</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i> Bluetooth 5.0 Connectivity</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i> Premium Sound Quality</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i> Comfortable Over-Ear Design</li>
+                        </ul>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="product-options mb-4">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Color:</label>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-secondary active" style="width: 40px; height: 40px; background-color: #000;"></button>
+                                    <button class="btn btn-outline-secondary" style="width: 40px; height: 40px; background-color: #fff;"></button>
+                                    <button class="btn btn-outline-secondary" style="width: 40px; height: 40px; background-color: #dc3545;"></button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="quantity" class="form-label fw-bold">Quantity:</label>
+                                <div class="input-group" style="width: 120px;">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="changeQuantity(-1)">-</button>
+                                    <input type="text" class="form-control text-center" id="quantity" value="1" readonly>
+                                    <button class="btn btn-outline-secondary" type="button" onclick="changeQuantity(1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons mb-4">
+                        <div class="d-grid gap-3">
+                            <button class="btn btn-primary btn-lg" onclick="addToCart()">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+                            <div class="row">
+                                <div class="col-6">
+                                    <button class="btn btn-outline-primary w-100" onclick="addToWishlist()">
+                                        <i class="bi bi-heart"></i> Add to Wishlist
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <button class="btn btn-outline-secondary w-100">
+                                        <i class="bi bi-share"></i> Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Info -->
+                    <div class="delivery-info border rounded p-3">
+                        <h6 class="fw-bold mb-3">Delivery Information</h6>
+                        <div class="row text-sm">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-truck text-success me-2"></i>
+                                    <span>Free delivery</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-clock text-info me-2"></i>
+                                    <span>2-3 business days</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-arrow-return-left text-warning me-2"></i>
+                                    <span>30-day returns</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-shield-check text-success me-2"></i>
+                                    <span>1-year warranty</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Tabs -->
+    <section class="container my-5">
+        <ul class="nav nav-tabs" id="productTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button">
+                    Description
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="specifications-tab" data-bs-toggle="tab" data-bs-target="#specifications" type="button">
+                    Specifications
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button">
+                    Reviews (2,547)
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="shipping-tab" data-bs-toggle="tab" data-bs-target="#shipping" type="button">
+                    Shipping
+                </button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="productTabsContent">
+            <!-- Description -->
+            <div class="tab-pane fade show active" id="description" role="tabpanel">
+                <div class="py-4">
+                    <h4 class="fw-bold mb-3">Product Description</h4>
+                    <p>Experience premium audio quality with these state-of-the-art wireless headphones. Featuring advanced noise cancellation technology, these headphones deliver crystal-clear sound while blocking out unwanted ambient noise.</p>
+                    
+                    <h5 class="fw-bold mt-4 mb-3">Features & Benefits:</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Active Noise Cancellation (ANC)</li>
+                                <li>Hi-Res Audio Certification</li>
+                                <li>Quick Charge Technology</li>
+                                <li>Foldable Design</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Touch Controls</li>
+                                <li>Voice Assistant Compatible</li>
+                                <li>Multi-Device Connectivity</li>
+                                <li>Premium Materials</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Specifications -->
+            <div class="tab-pane fade" id="specifications" role="tabpanel">
+                <div class="py-4">
+                    <h4 class="fw-bold mb-3">Technical Specifications</h4>
+                    <table class="table table-striped">
+                        <tbody>
+                            <tr>
+                                <td><strong>Brand</strong></td>
+                                <td>AudioTech Pro</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Model</strong></td>
+                                <td>ATX-500 Wireless</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Driver Size</strong></td>
+                                <td>40mm Dynamic</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Frequency Response</strong></td>
+                                <td>20Hz - 20kHz</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Battery Life</strong></td>
+                                <td>30 hours (ANC off), 24 hours (ANC on)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Charging Time</strong></td>
+                                <td>3 hours (full charge), 15 min (3 hour playback)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Weight</strong></td>
+                                <td>250g</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Connectivity</strong></td>
+                                <td>Bluetooth 5.0, 3.5mm jack</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Reviews -->
+            <div class="tab-pane fade" id="reviews" role="tabpanel">
+                <div class="py-4">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="text-center mb-4">
+                                <div class="display-4 fw-bold">4.8</div>
+                                <div class="text-warning fs-4">★★★★★</div>
+                                <p class="text-muted">Based on 2,547 reviews</p>
+                            </div>
+                            
+                            <div class="rating-breakdown">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="small me-2">5★</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" style="width: 78%"></div>
+                                    </div>
+                                    <span class="small">78%</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="small me-2">4★</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" style="width: 15%"></div>
+                                    </div>
+                                    <span class="small">15%</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="small me-2">3★</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" style="width: 4%"></div>
+                                    </div>
+                                    <span class="small">4%</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="small me-2">2★</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" style="width: 2%"></div>
+                                    </div>
+                                    <span class="small">2%</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="small me-2">1★</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" style="width: 1%"></div>
+                                    </div>
+                                    <span class="small">1%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-8">
+                            <!-- Individual Reviews -->
+                            <div class="border-bottom pb-3 mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="text-warning me-2">★★★★★</div>
+                                    <strong>Amazing sound quality!</strong>
+                                </div>
+                                <p class="text-muted small mb-2">By Sarah J. - Verified Purchase</p>
+                                <p>These headphones exceeded my expectations. The noise cancellation is incredible and the battery life is exactly as advertised. Highly recommend!</p>
+                            </div>
+                            
+                            <div class="border-bottom pb-3 mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="text-warning me-2">★★★★★</div>
+                                    <strong>Perfect for travel</strong>
+                                </div>
+                                <p class="text-muted small mb-2">By Mike R. - Verified Purchase</p>
+                                <p>Used these on a 12-hour flight and they were perfect. Comfortable to wear for long periods and the noise cancellation made the flight much more enjoyable.</p>
+                            </div>
+                            
+                            <div class="border-bottom pb-3 mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="text-warning me-2">★★★★☆</div>
+                                    <strong>Great headphones, minor issues</strong>
+                                </div>
+                                <p class="text-muted small mb-2">By Lisa K. - Verified Purchase</p>
+                                <p>Sound quality is excellent and they're very comfortable. Only issue is the touch controls can be a bit sensitive sometimes. Overall very satisfied.</p>
+                            </div>
+                            
+                            <button class="btn btn-outline-primary">Load More Reviews</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Shipping -->
+            <div class="tab-pane fade" id="shipping" role="tabpanel">
+                <div class="py-4">
+                    <h4 class="fw-bold mb-3">Shipping & Returns</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="fw-bold">Delivery Options</h5>
+                            <ul>
+                                <li><strong>Standard Delivery:</strong> 2-3 business days (FREE)</li>
+                                <li><strong>Express Delivery:</strong> 1-2 business days ($9.99)</li>
+                                <li><strong>Next Day Delivery:</strong> Order before 2PM ($19.99)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="fw-bold">Return Policy</h5>
+                            <ul>
+                                <li>30-day return window</li>
+                                <li>Free returns for defective items</li>
+                                <li>Items must be in original condition</li>
+                                <li>Return shipping fee may apply</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="container my-5">
+        <h3 class="fw-bold mb-4">Related Products</h3>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=300&fit=crop" 
+                             class="card-img-top" alt="Related Product" style="height: 200px; object-fit: cover;">
+                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="card-title">Wireless Gaming Headset</h6>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="text-warning me-2">★★★★☆</div>
+                            <small class="text-muted">(4.6)</small>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="h6 text-primary">$79.99</span>
+                            <button class="btn btn-primary btn-sm" onclick="window.location.href='product-detail.html'">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop" 
+                             class="card-img-top" alt="Related Product" style="height: 200px; object-fit: cover;">
+                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="card-title">Bluetooth Speaker</h6>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="text-warning me-2">★★★★★</div>
+                            <small class="text-muted">(4.9)</small>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="h6 text-primary">$39.99</span>
+                            <button class="btn btn-primary btn-sm" onclick="window.location.href='product-detail.html'">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop" 
+                             class="card-img-top" alt="Related Product" style="height: 200px; object-fit: cover;">
+                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="card-title">Smart Watch</h6>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="text-warning me-2">★★★★☆</div>
+                            <small class="text-muted">(4.7)</small>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="h6 text-primary">$199.99</span>
+                            <button class="btn btn-primary btn-sm" onclick="window.location.href='product-detail.html'">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop" 
+                             class="card-img-top" alt="Related Product" style="height: 200px; object-fit: cover;">
+                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="card-title">Luxury Watch</h6>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="text-warning me-2">★★★★★</div>
+                            <small class="text-muted">(4.8)</small>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="h6 text-primary">$299.99</span>
+                            <button class="btn btn-primary btn-sm" onclick="window.location.href='product-detail.html'">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        let quantity = 1;
+
+        function changeMainImage(src) {
+            document.getElementById('mainProductImage').src = src.replace('w=200&h=200', 'w=600&h=600');
+        }
+
+        function changeQuantity(delta) {
+            quantity = Math.max(1, quantity + delta);
+            document.getElementById('quantity').value = quantity;
+        }
+
+        function addToCart() {
+            GlobalMart.showNotification('Product added to cart!', 'success');
+            // Update cart count
+            const cartCount = document.getElementById('cartCount');
+            cartCount.textContent = parseInt(cartCount.textContent) + quantity;
+        }
+
+        function addToWishlist() {
+            GlobalMart.showNotification('Product added to wishlist!', 'info');
+        }
+
+        // Color selection
+        document.addEventListener('DOMContentLoaded', function() {
+            const colorButtons = document.querySelectorAll('[style*="background-color"]');
+            colorButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    colorButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

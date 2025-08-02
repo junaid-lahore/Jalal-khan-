@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GlobalMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="bg-light">
+
+<header class="bg-white border-bottom">
+    <div class="container">
+        <div class="row align-items-center py-3">
+            <div class="col-md-6">
+                <a href="{% url 'index' %}" class="text-decoration-none d-flex align-items-center">
+                    <div class="bg-gradient rounded p-2 me-3" style="background: linear-gradient(45deg, #2563eb, #9333ea);">
+                        <i class="bi bi-box text-white fs-4"></i>
+                    </div>
+                    <div>
+                        <h1 class="h3 mb-0 text-dark">GlobalMart</h1>
+                        <small class="text-muted">Shop Worldwide</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 text-end">
+                <a href="{% url 'index' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="row bg-white rounded-4 shadow-lg overflow-hidden">
+
+                    <!-- Login Form -->
+                    <div class="col-lg-6 p-5">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold">Welcome Back!</h2>
+                            <p class="text-muted">Sign in to your GlobalMart account</p>
+                        </div>
+
+                        {% if messages %}
+                          {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                          {% endfor %}
+                        {% endif %}
+
+                        <form method="POST" action="{% url 'login' %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                    <input type="text" class="form-control" id="username" name="email" placeholder="Enter your username" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="remember">
+                                    <label class="form-check-label" for="remember">
+                                        Remember me
+                                    </label>
+                                </div>
+                                <a href="#" class="text-decoration-none">Forgot Password?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 btn-lg mb-4">
+                                <i class="bi bi-box-arrow-in-right"></i> Sign In
+                            </button>
+
+                            <div class="text-center">
+                                <p class="text-muted mb-3">Or sign in with</p>
+                                <div class="d-flex gap-3 justify-content-center">
+                                    <button type="button" class="btn btn-outline-danger"><i class="bi bi-google"></i> Google</button>
+                                    <button type="button" class="btn btn-outline-primary"><i class="bi bi-facebook"></i> Facebook</button>
+                                    <button type="button" class="btn btn-outline-dark"><i class="bi bi-apple"></i> Apple</button>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+                            <div class="text-center">
+                                <p class="text-muted">
+                                    Don't have an account? 
+                                    <a href="{% url 'register' %}" class="text-decoration-none fw-bold">Create Account</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Seller Panel (same as before) -->
+                    <div class="col-lg-6 bg-gradient text-white p-5 d-flex flex-column justify-content-center" style="background: linear-gradient(135deg, #2563eb, #9333ea);">
+                        <div class="text-center mb-4">
+                            <div class="bg-white bg-opacity-20 rounded-circle p-4 d-inline-flex mb-3">
+                                <i class="bi bi-building display-4"></i>
+                            </div>
+                            <h3 class="fw-bold">Sell on GlobalMart</h3>
+                            <p class="lead text-white-50">Join millions of sellers worldwide and grow your business globally</p>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center mb-3"><div class="bg-white bg-opacity-20 rounded-circle p-2 me-3"><i class="bi bi-globe"></i></div><span>Reach 200+ countries</span></div>
+                            <div class="d-flex align-items-center mb-3"><div class="bg-white bg-opacity-20 rounded-circle p-2 me-3"><i class="bi bi-shield-check"></i></div><span>Secure payment processing</span></div>
+                            <div class="d-flex align-items-center mb-3"><div class="bg-white bg-opacity-20 rounded-circle p-2 me-3"><i class="bi bi-headphones"></i></div><span>24/7 seller support</span></div>
+                            <div class="d-flex align-items-center"><div class="bg-white bg-opacity-20 rounded-circle p-2 me-3"><i class="bi bi-graph-up"></i></div><span>Advanced analytics</span></div>
+                        </div>
+                        <div class="d-grid gap-3">
+                            <a href="#" class="btn btn-light btn-lg"><i class="bi bi-plus-circle"></i> Start Selling Today</a>
+                            <a href="#" class="btn btn-outline-light"><i class="bi bi-box-arrow-in-right"></i> Seller Login</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.getElementById('togglePassword')?.addEventListener('click', function() {
+        const password = document.getElementById('password');
+        const icon = this.querySelector('i');
+        if (password.type === 'password') {
+            password.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            password.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    });
+</script>
+</body>
+</html>

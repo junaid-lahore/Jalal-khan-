@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty - GlobalMart</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Main Header -->
+    <header class="bg-white border-bottom sticky-top">
+        <div class="container">
+            <div class="row align-items-center py-3">
+                <div class="col-md-3">
+                    <a href="index.html" class="text-decoration-none d-flex align-items-center">
+                        <div class="bg-gradient rounded p-2 me-3" style="background: linear-gradient(45deg, #2563eb, #9333ea);">
+                            <i class="bi bi-box text-white fs-4"></i>
+                        </div>
+                        <div>
+                            <h1 class="h3 mb-0 text-dark">GlobalMart</h1>
+                            <small class="text-muted">Shop Worldwide</small>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search beauty..." id="searchInput">
+                        <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="d-flex justify-content-end align-items-center">
+                        <a href="wishlist.html" class="btn btn-outline-secondary btn-sm me-2">
+                            <i class="bi bi-heart"></i>
+                        </a>
+                        <a href="cart.html" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-cart"></i>
+                            <span id="cartCount" class="badge bg-primary ms-1">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Beauty Hero -->
+    <section class="bg-gradient text-white py-5" style="background: linear-gradient(135deg, #a855f7, #9333ea);">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">💄 Beauty & Cosmetics</h1>
+            <p class="lead">Discover premium beauty products and skincare essentials</p>
+            <a href="products.html" class="btn btn-light btn-lg">Shop All Beauty</a>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
