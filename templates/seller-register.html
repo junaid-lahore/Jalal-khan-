@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+{% load static %}
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +11,7 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body class="bg-light">
     <!-- Minimal Header -->
@@ -70,67 +71,63 @@
                         <div class="p-5">
                             <h3 class="fw-bold mb-4">Seller Registration</h3>
                             
-                            <form>
+                            <form method="post" action="{% url 'seller_register' %}">
+                                {% csrf_token %}
+                                <!-- Display form errors -->
+                                {% if form.errors %}
+                                <div class="alert alert-danger">
+                                    <strong>Please correct the following errors:</strong>
+                                    <ul>
+                                        {% for field, errors in form.errors.items %}
+                                            {% for error in errors %}
+                                                <li>{{ field|title }}: {{ error }}</li>
+                                            {% endfor %}
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endif %}
+
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
-                                        <label for="businessName" class="form-label">Business Name</label>
-                                        <input type="text" class="form-control" id="businessName" required>
+                                        <label for="{{ form.business_name.id_for_label }}" class="form-label">Business Name</label>
+                                        {{ form.business_name }}
                                     </div>
                                     <div class="col-md-6 mb-3">
-                                        <label for="businessType" class="form-label">Business Type</label>
-                                        <select class="form-select" id="businessType" required>
-                                            <option value="">Select Type</option>
-                                            <option value="individual">Individual</option>
-                                            <option value="company">Company</option>
-                                            <option value="corporation">Corporation</option>
-                                        </select>
+                                        <label for="{{ form.business_type.id_for_label }}" class="form-label">Business Type</label>
+                                        {{ form.business_type }}
                                     </div>
                                 </div>
 
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
-                                        <label for="contactName" class="form-label">Contact Name</label>
-                                        <input type="text" class="form-control" id="contactName" required>
+                                        <label for="{{ form.contact_name.id_for_label }}" class="form-label">Contact Name</label>
+                                        {{ form.contact_name }}
                                     </div>
                                     <div class="col-md-6 mb-3">
-                                        <label for="contactEmail" class="form-label">Contact Email</label>
-                                        <input type="email" class="form-control" id="contactEmail" required>
+                                        <label for="{{ form.contact_email.id_for_label }}" class="form-label">Contact Email</label>
+                                        {{ form.contact_email }}
                                     </div>
                                 </div>
 
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
-                                        <label for="phone" class="form-label">Phone Number</label>
-                                        <input type="tel" class="form-control" id="phone" required>
+                                        <label for="{{ form.phone_number.id_for_label }}" class="form-label">Phone Number</label>
+                                        {{ form.phone_number }}
                                     </div>
                                     <div class="col-md-6 mb-3">
-                                        <label for="country" class="form-label">Country</label>
-                                        <select class="form-select" id="country" required>
-                                            <option value="">Select Country</option>
-                                            <option value="US">🇺🇸 United States</option>
-                                            <option value="CA">🇨🇦 Canada</option>
-                                            <option value="UK">🇬🇧 United Kingdom</option>
-                                            <option value="DE">🇩🇪 Germany</option>
-                                            <option value="CN">🇨🇳 China</option>
-                                        </select>
+                                        <label for="{{ form.country.id_for_label }}" class="form-label">Country</label>
+                                        {{ form.country }}
                                     </div>
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="address" class="form-label">Business Address</label>
-                                    <textarea class="form-control" id="address" rows="3" required></textarea>
+                                    <label for="{{ form.business_address.id_for_label }}" class="form-label">Business Address</label>
+                                    {{ form.business_address }}
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="categories" class="form-label">Product Categories</label>
-                                    <select class="form-select" id="categories" multiple>
-                                        <option value="electronics">Electronics</option>
-                                        <option value="fashion">Fashion</option>
-                                        <option value="home">Home & Living</option>
-                                        <option value="sports">Sports</option>
-                                        <option value="beauty">Beauty</option>
-                                        <option value="automotive">Automotive</option>
-                                    </select>
+                                    <label for="{{ form.product_categories.id_for_label }}" class="form-label">Product Categories</label>
+                                    {{ form.product_categories }}
                                     <div class="form-text">Hold Ctrl to select multiple categories</div>
                                 </div>
 
@@ -212,18 +209,9 @@
         </div>
     </section>
 
+
+</body>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
-    <script>
-        // Form submission
-        document.querySelector('form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            GlobalMart.showNotification('Seller registration submitted! We will review your application.', 'success');
-            setTimeout(() => {
-                window.location.href = 'index.html';
-            }, 2000);
-        });
-    </script>
-</body>
+    <script src="{% static 'js/main.js' %}"></script>
 </html>

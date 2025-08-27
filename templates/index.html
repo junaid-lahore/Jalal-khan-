@@ -1,4 +1,4 @@
-{%load static%}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,12 +62,12 @@
                 <!-- User Actions -->
                 <div class="col-md-3">
                     <div class="d-flex justify-content-end align-items-center">
-                        <div class="dropdown me-2">
+                        <div class="dropdown me-0">
                             <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                                <i class="bi bi-globe"></i> 🇺🇸
+                                <i class=""></i> us
                             </button>
                         </div>
-                 <div class="dropdown me-2">
+                 <div class="dropdown me-0">
                             <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
                                 <i class="bi bi-person"></i> Account
                             </button>
@@ -92,66 +92,66 @@
                     </div>
                 </div>
             </div>
-
+                
             <!-- Navigation -->
             <nav class="navbar navbar-expand-lg navbar-light">
                 <div class="container-fluid p-0">
                     <div class="collapse navbar-collapse">
                         <ul class="navbar-nav me-auto">
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="electronics.html" data-bs-toggle="dropdown">
+                                <a class="nav-link dropdown-toggle" href="{% url 'electronics' %}" data-bs-toggle="dropdown">
                                     <i class="bi bi-lightning"></i> Electronics
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="electronics.html">All Electronics</a></li>
-                                    <li><a class="dropdown-item" href="electronics.html">Smartphones</a></li>
-                                    <li><a class="dropdown-item" href="electronics.html">Laptops</a></li>
-                                    <li><a class="dropdown-item" href="electronics.html">Headphones</a></li>
-                                    <li><a class="dropdown-item" href="electronics.html">Gaming</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">All Electronics</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">Smartphones</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">Laptops</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">Headphones</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">Gaming</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="fashion.html" data-bs-toggle="dropdown">
+                                <a class="nav-link dropdown-toggle" href="{% url 'fashion' %}" data-bs-toggle="dropdown">
                                     <i class="bi bi-bag"></i> Fashion
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="fashion.html">All Fashion</a></li>
-                                    <li><a class="dropdown-item" href="fashion.html">Men's Clothing</a></li>
-                                    <li><a class="dropdown-item" href="fashion.html">Women's Clothing</a></li>
-                                    <li><a class="dropdown-item" href="fashion.html">Shoes</a></li>
-                                    <li><a class="dropdown-item" href="fashion.html">Accessories</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">All Fashion</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">Men's Clothing</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">Women's Clothing</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">Shoes</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">Accessories</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="home.html" data-bs-toggle="dropdown">
+                                <a class="nav-link dropdown-toggle" href="{% url 'home' %}" data-bs-toggle="dropdown">
                                     <i class="bi bi-house"></i> Home & Living
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="home.html">All Home</a></li>
-                                    <li><a class="dropdown-item" href="home.html">Furniture</a></li>
-                                    <li><a class="dropdown-item" href="home.html">Decor</a></li>
-                                    <li><a class="dropdown-item" href="home.html">Kitchen</a></li>
-                                    <li><a class="dropdown-item" href="home.html">Appliances</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}">All Home</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}">Furniture</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}">Decor</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}">Kitchen</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}">Appliances</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="sports.html" data-bs-toggle="dropdown">
+                                <a class="nav-link dropdown-toggle" href="{% url 'sports' %}" data-bs-toggle="dropdown">
                                     <i class="bi bi-trophy"></i> Sports
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="sports.html">All Sports</a></li>
-                                    <li><a class="dropdown-item" href="sports.html">Fitness</a></li>
-                                    <li><a class="dropdown-item" href="sports.html">Outdoor</a></li>
-                                    <li><a class="dropdown-item" href="sports.html">Team Sports</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'sports' %}">All Sports</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'sports' %}">Fitness</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'sports' %}">Outdoor</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'sports' %}">Team Sports</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-danger fw-bold" href="deals.html">
+                                <a class="nav-link text-danger fw-bold" href="{% url 'deals' %}">
                                     <i class="bi bi-lightning"></i> Flash Deals
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-success fw-bold" href="seller-register.html">
+                                <a class="nav-link text-success fw-bold" href="{% url 'seller_register' %}">
                                     <i class="bi bi-building"></i> Sell on GlobalMart
                                 </a>
                             </li>
@@ -184,10 +184,10 @@
                         </div>
 
                         <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
-                            <a href="shopping.html" class="btn btn-light btn-lg text-primary fw-bold">
+                            <a href="{% url 'shopping' %}" class="btn btn-light btn-lg text-primary fw-bold">
                                 Start Shopping <i class="bi bi-arrow-right"></i>
                             </a>
-                            <a href="seller-register.html" class="btn btn-outline-light btn-lg">
+                            <a href="{% url 'seller_register' %}" class="btn btn-outline-light btn-lg">
                                 Become a Seller <i class="bi bi-box"></i>
                             </a>
                         </div>
@@ -303,7 +303,7 @@
                                         <h1 class="display-5 fw-bold mb-3">Midnight Tech Sale</h1>
                                         <p class="h4 mb-3 text-white-50">Premium Electronics</p>
                                         <p class="lead mb-4 text-white-50">Exclusive deals on high-end technology and gadgets</p>
-                                        <a href="deals.html" class="btn btn-light btn-lg">
+                                        <a href="{% url 'deals' %}" class="btn btn-light btn-lg">
                                             Shop Now <i class="bi bi-arrow-right"></i>
                                         </a>
                                     </div>
@@ -323,7 +323,7 @@
                                         <h1 class="display-5 fw-bold mb-3">Dark Fashion Collection</h1>
                                         <p class="h4 mb-3 text-white-50">Sophisticated Style</p>
                                         <p class="lead mb-4 text-white-50">Elegant and timeless fashion pieces for every occasion</p>
-                                        <a href="deals.html" class="btn btn-light btn-lg">
+                                        <a href="{% url 'deals' %}" class="btn btn-light btn-lg">
                                             Explore <i class="bi bi-arrow-right"></i>
                                         </a>
                                     </div>
@@ -343,7 +343,7 @@
                                         <h1 class="display-5 fw-bold mb-3">Luxury Watches</h1>
                                         <p class="h4 mb-3 text-white-50">Timeless Elegance</p>
                                         <p class="lead mb-4 text-white-50">Premium timepieces for the discerning collector</p>
-                                        <a href="deals.html" class="btn btn-light btn-lg">
+                                        <a href="{% url 'deals' %}" class="btn btn-light btn-lg">
                                             View Collection <i class="bi bi-arrow-right"></i>
                                         </a>
                                     </div>
@@ -378,7 +378,7 @@
                 <h2 class="h3 fw-bold mb-2">⚡ Flash Sale</h2>
                 <p class="text-muted mb-0">Limited time offers ending soon!</p>
             </div>
-            <a href="deals.html" class="btn btn-outline-primary">
+            <a href="{% url 'deals' %}" class="btn btn-outline-primary">
                 View All Deals <i class="bi bi-arrow-right"></i>
             </a>
         </div>
@@ -408,7 +408,7 @@
                                 <small class="text-muted text-decoration-line-through ms-2">$99.99</small>
                             </div>
                             <div class="d-flex gap-2">
-                                <button class="btn btn-outline-primary btn-sm" onclick="window.location.href='product-detail.html'">
+                                <button class="btn btn-outline-primary btn-sm" disabled>
                                     View
                                 </button>
                                 <button class="btn btn-primary btn-sm">
@@ -443,7 +443,7 @@
                                 <small class="text-muted text-decoration-line-through ms-2">$299.99</small>
                             </div>
                             <div class="d-flex gap-2">
-                                <button class="btn btn-outline-primary btn-sm" onclick="window.location.href='product-detail.html'">
+                                <button class="btn btn-outline-primary btn-sm" disabled>
                                     View
                                 </button>
                                 <button class="btn btn-primary btn-sm">
@@ -527,7 +527,7 @@
 
             <div class="row g-4">
                 <div class="col-lg-2 col-md-4 col-6">
-                    <a href="electronics.html" class="text-decoration-none">
+                    <a href="{% url 'electronics' %}" class="text-decoration-none">
                         <div class="card border-0 shadow-sm h-100 text-center category-card">
                             <div class="position-relative bg-gradient p-5" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
                                 <i class="bi bi-phone text-white display-6"></i>
@@ -540,7 +540,7 @@
                     </a>
                 </div>
                 <div class="col-lg-2 col-md-4 col-6">
-                    <a href="fashion.html" class="text-decoration-none">
+                    <a href="{% url 'fashion' %}" class="text-decoration-none">
                         <div class="card border-0 shadow-sm h-100 text-center category-card">
                             <div class="position-relative bg-gradient p-5" style="background: linear-gradient(135deg, #ec4899, #db2777);">
                                 <i class="bi bi-bag text-white display-6"></i>
@@ -553,7 +553,7 @@
                     </a>
                 </div>
                 <div class="col-lg-2 col-md-4 col-6">
-                    <a href="home.html" class="text-decoration-none">
+                    <a href="{% url 'home' %}" class="text-decoration-none">
                         <div class="card border-0 shadow-sm h-100 text-center category-card">
                             <div class="position-relative bg-gradient p-5" style="background: linear-gradient(135deg, #10b981, #059669);">
                                 <i class="bi bi-house text-white display-6"></i>
@@ -566,7 +566,7 @@
                     </a>
                 </div>
                 <div class="col-lg-2 col-md-4 col-6">
-                    <a href="sports.html" class="text-decoration-none">
+                    <a href="{% url 'sports' %}" class="text-decoration-none">
                         <div class="card border-0 shadow-sm h-100 text-center category-card">
                             <div class="position-relative bg-gradient p-5" style="background: linear-gradient(135deg, #f97316, #ea580c);">
                                 <i class="bi bi-trophy text-white display-6"></i>
@@ -704,10 +704,10 @@
                         </div>
 
                         <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
-                            <a href="electronics.html" class="btn btn-primary btn-lg">
+                            <a href="{% url 'electronics' %}" class="btn btn-primary btn-lg">
                                 Browse Electronics <i class="bi bi-arrow-right"></i>
                             </a>
-                            <a href="shopping.html" class="btn btn-outline-primary btn-lg">
+                            <a href="{% url 'shopping' %}" class="btn btn-outline-primary btn-lg">
                                 View All Categories
                             </a>
                         </div>
@@ -734,7 +734,7 @@
                 <h2 class="h3 fw-bold mb-2">Recommended for You</h2>
                 <p class="text-muted mb-0">Curated based on your location: United States</p>
             </div>
-            <a href="products.html" class="btn btn-outline-primary">
+            <a href="{% url 'shopping' %}" class="btn btn-outline-primary">
                 View All Products <i class="bi bi-arrow-right"></i>
             </a>
         </div>
@@ -858,7 +858,7 @@
                                 "Amazing products from global sellers! Fast shipping and great quality."
                             </p>
                             <div class="d-flex align-items-center">
-                                <img src="/placeholder.svg" alt="Sarah Johnson" class="rounded-circle me-3" width="40" height="40">
+<!-- Placeholder image removed -->
                                 <div>
                                     <div class="d-flex align-items-center">
                                         <span class="fw-bold">Sarah Johnson</span>
@@ -884,7 +884,7 @@
                                 "Love the variety and international options. Customer service is excellent!"
                             </p>
                             <div class="d-flex align-items-center">
-                                <img src="/placeholder.svg" alt="Ahmed Al-Rashid" class="rounded-circle me-3" width="40" height="40">
+<!-- Placeholder image removed -->
                                 <div>
                                     <div class="d-flex align-items-center">
                                         <span class="fw-bold">Ahmed Al-Rashid</span>
@@ -910,7 +910,7 @@
                                 "Best marketplace for finding unique items from around the world."
                             </p>
                             <div class="d-flex align-items-center">
-                                <img src="/placeholder.svg" alt="Maria García" class="rounded-circle me-3" width="40" height="40">
+<!-- Placeholder image removed -->
                                 <div>
                                     <div class="d-flex align-items-center">
                                         <span class="fw-bold">Maria García</span>

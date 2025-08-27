@@ -1,3 +1,4 @@
+{%load static%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +11,7 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
     <!-- Top Header -->
@@ -37,7 +38,7 @@
             <div class="row align-items-center py-3">
                 <!-- Logo -->
                 <div class="col-md-3">
-                    <a href="index.html" class="text-decoration-none d-flex align-items-center">
+                    <a href="{% url 'index' %}" class="text-decoration-none d-flex align-items-center">
                         <div class="bg-gradient rounded p-2 me-3" style="background: linear-gradient(45deg, #2563eb, #9333ea);">
                             <i class="bi bi-box text-white fs-4"></i>
                         </div>
@@ -61,10 +62,11 @@
                 <!-- User Actions -->
                 <div class="col-md-3">
                     <div class="d-flex justify-content-end align-items-center">
-                        <a href="wishlist.html" class="btn btn-outline-secondary btn-sm me-2">
+                        <!-- Wishlist functionality coming soon -->
+                        <button class="btn btn-outline-secondary btn-sm me-2" disabled>
                             <i class="bi bi-heart"></i>
-                        </a>
-                        <a href="cart.html" class="btn btn-outline-secondary btn-sm">
+                        </button>
+                        <a href="{% url 'cart' %}" class="btn btn-outline-secondary btn-sm">
                             <i class="bi bi-cart"></i>
                             <span id="cartCount" class="badge bg-primary ms-1">0</span>
                         </a>
@@ -77,8 +79,8 @@
     <!-- Breadcrumb -->
     <nav aria-label="breadcrumb" class="container mt-3">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-            <li class="breadcrumb-item"><a href="shopping.html">Shopping</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'shopping' %}">Shopping</a></li>
             <li class="breadcrumb-item active" aria-current="page">Electronics</li>
         </ol>
     </nav>
@@ -504,7 +506,7 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JS -->
-    <script src="js/main.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
     <script>
         // Category tab functionality
         document.addEventListener('DOMContentLoaded', function() {
