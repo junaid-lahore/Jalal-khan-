@@ -57,6 +57,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'accounts.context_processors.cart_count',
             ],
         },
     },
@@ -64,15 +65,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'backend.wsgi.application'
 
-# Database configuration (PostgreSQL)
+# Database configuration (SQLite for testing)
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': config('DATABASES_NAME'),
-        'USER': config('DATABASES_USER'),
-        'PASSWORD': config('DATABASES_PASSWORD'),
-        'HOST': 'localhost',
-        'PORT': '',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -130,4 +127,3 @@ EMAIL_HOST_USER = 'botslash.com@gmail.com'
 EMAIL_HOST_PASSWORD = 'rjcxzmrfpkqejstj'  # Replace with actual app password
 EMAIL_TIMEOUT = 30 
 DEFAULT_FROM_EMAIL = 'writeus@prepreneurship.com'
-

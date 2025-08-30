@@ -1,72 +1,461 @@
-{% extends 'index.html' %}
-{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Shopping Cart</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #6c757d;
+            --success: #1cc88a;
+            --danger: #e74a3b;
+            --warning: #f6c23e;
+            --info: #36b9cc;
+            --light: #f8f9fc;
+            --dark: #5a5c69;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fc;
+            color: #444;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2a3e9d 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .cart-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item:hover {
+            background-color: #f9fafd;
+            transform: translateY(-2px);
+        }
+        
+        .cart-item img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-info h5 {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+        }
+        
+        .qty-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--light);
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .qty-input {
+            width: 60px;
+            height: 38px;
+            text-align: center;
+            margin: 0 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .update-btn {
+            background: var(--info);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .update-btn:hover {
+            background: #2c9faf;
+            transform: translateY(-2px);
+        }
+        
+        .remove-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .remove-btn:hover {
+            background: #c03529;
+            transform: translateY(-2px);
+        }
+        
+        .cart-summary {
+            background: linear-gradient(135deg, #f8f9fc 0%, #e3e6f0 100%);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .summary-title {
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            border-top: 2px dashed #ddd;
+            padding-top: 15px;
+        }
+        
+        .btn-continue {
+            background: var(--secondary);
+            color: white;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-continue:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .btn-checkout {
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-checkout:hover {
+            background: #17a673;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(28, 200, 138, 0.4);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        .empty-cart i {
+            font-size: 5rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .alert-notification {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-info {
+                margin-bottom: 15px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .quantity-control {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% csrf_token %}
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="page-header text-center">
+            <h1 class="fw-bold"><i class="fas fa-shopping-cart me-2"></i>Your Shopping Cart</h1>
+            <p class="mb-0">Review and manage your items</p>
+        </div>
 
-{% block content %}
-<div class="container mt-5">
-    <h2>Shopping Cart</h2>
-    
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <!-- Notification Alert (simulated) -->
+        <div class="alert alert-success alert-notification alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <strong>Success!</strong> Your item has been added to the cart.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Cart Items -->
+        <div class="cart-container">
+            {% for item in cart_items %}
+            <div class="cart-item d-flex flex-column flex-md-row align-items-center justify-content-between" data-item-id="{{ item.id }}">
+                <div class="product-info d-flex align-items-center mb-3 mb-md-0">
+                    {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="Product Image">
+                    {% else %}
+                    <img src="https://via.placeholder.com/90" alt="Product Image">
+                    {% endif %}
+                    <div class="ms-3">
+                        <h5 class="mb-1">{{ item.product.name }}</h5>
+                        <p class="text-muted mb-0">Price: ${{ item.product.price }}</p>
+                        <small class="text-muted d-block">Item Total: $<span class="item-total-value">{{ item.total_price }}</span></small>
+                    </div>
+                </div>
+
+                <div class="action-buttons d-flex flex-column flex-md-row align-items-center">
+                    <div class="quantity-control mb-3 mb-md-0 me-md-3">
+                        <div class="qty-btn" onclick="updateQuantity('dec', 'qty{{ forloop.counter }}')">-</div>
+                        <input type="number" id="qty{{ forloop.counter }}" class="qty-input" value="{{ item.quantity }}" min="1">
+                        <div class="qty-btn" onclick="updateQuantity('inc', 'qty{{ forloop.counter }}')">+</div>
+                    </div>
+
+                    <div class="d-flex">
+                        <button class="update-btn me-2" onclick="updateItem({{ item.id }})">
+                            <i class="fas fa-sync me-1"></i> Update
+                        </button>
+                        <button class="remove-btn" onclick="removeItem({{ item.id }})">
+                            <i class="fas fa-trash me-1"></i> Remove
+                        </button>
+                    </div>
+                </div>
             </div>
-        {% endfor %}
-    {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="row">
+            <div class="col-lg-8"></div>
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h4 class="summary-title">Cart Summary</h4>
+                    
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span>${{ cart_subtotal }}</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Shipping</span>
+                        <span>${{ shipping_cost }}</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Tax</span>
+                        <span>${{ tax_amount }}</span>
+                    </div>
+                    
+                    <div class="summary-item summary-total">
+                        <span>Total</span>
+                        <span>${{ cart_total }}</span>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="{% url 'shopping' %}" class="btn btn-continue">
+                            <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+                        </a>
+                        <a href="{% url 'checkout' %}" class="btn btn-checkout">
+                            <i class="fas fa-lock me-2"></i> Proceed to Checkout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
     
-    {% if cart_items %}
-    <div class="table-responsive">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Subtotal</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for item in cart_items %}
-                <tr>
-                    <td>{{ item.product.name }}</td>
-                    <td>${{ item.product.price }}</td>
-                    <td>
-                        <form action="{% url 'update_cart' item.id %}" method="post" class="d-inline">
-                            {% csrf_token %}
-                            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control" style="width: 80px;">
-                            <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
-                        </form>
-                    </td>
-                    <td>${{ item.total_price|floatformat:2 }}</td>
-                    <td>
-                        <form action="{% url 'remove_from_cart' item.id %}" method="post" class="d-inline">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-sm btn-danger">Remove</button>
-                        </form>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th colspan="3">Total</th>
-                    <th>${{ total|floatformat:2 }}</th>
-                    <th></th>
-                </tr>
-            </tfoot>
-        </table>
-    </div>
-    
-    <div class="text-end">
-        <a href="{% url 'shopping' %}" class="btn btn-secondary">Continue Shopping</a>
-        <button class="btn btn-success">Proceed to Checkout</button>
-    </div>
-    {% else %}
-    <div class="text-center py-5">
-        <h4>Your cart is empty</h4>
-        <a href="{% url 'shopping' %}" class="btn btn-primary">Start Shopping</a>
-    </div>
-    {% endif %}
-</div>
-{% endblock %}
+</body>
+ <!-- Bootstrap & JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Quantity update function
+        function updateQuantity(action, inputId) {
+            const input = document.getElementById(inputId);
+            let currentValue = parseInt(input.value);
+            
+            if (action === 'inc') {
+                input.value = currentValue + 1;
+            } else if (action === 'dec' && currentValue > 1) {
+                input.value = currentValue - 1;
+            }
+        }
+        
+        // Update item function
+        function updateItem(itemId) {
+            // Find the quantity input for this specific item
+            const quantityInput = document.querySelector(`button[onclick="updateItem(${itemId})"]`)
+                .closest('.action-buttons')
+                .querySelector('.qty-input');
+            const quantity = quantityInput.value;
+            
+            fetch(`{% url 'update_cart' 0 %}`.replace('0', itemId), {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': (document.cookie.match(/csrftoken=([^;]+)/)||[])[1] || ''
+                },
+                body: JSON.stringify({
+                    quantity: quantity
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const alertPlaceholder = document.createElement('div');
+                    alertPlaceholder.innerHTML = [
+                        '<div class="alert alert-success alert-dismissible fade show" role="alert">',
+                        '   <i class="fas fa-check-circle me-2"></i> Cart updated successfully!',
+                        '   <button type="button" class="btn-close" data-bs-dismiss="alert"></button>',
+                        '</div>'
+                    ].join('');
+                    document.querySelector('.container').prepend(alertPlaceholder);
+                    setTimeout(() => {
+                        const alert = bootstrap.Alert.getOrCreateInstance(alertPlaceholder.querySelector('.alert'));
+                        alert.close();
+                    }, 3000);
+
+                    // Update item total in UI
+                    const row = document.querySelector(`.cart-item[data-item-id="${itemId}"]`);
+                    if (row) {
+                        const totalEl = row.querySelector('.item-total-value');
+                        if (totalEl) totalEl.textContent = data.item_total;
+                    }
+
+                    // Update cart summary
+                    updateCartSummary();
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+        
+        // Remove item function
+        function removeItem(itemId) {
+            if (confirm('Are you sure you want to remove this item from your cart?')) {
+                fetch(`/remove-from-cart/${itemId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': (document.cookie.match(/csrftoken=([^;]+)/)||[])[1] || ''
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Show success notification
+                        const alertPlaceholder = document.createElement('div');
+                        alertPlaceholder.innerHTML = [
+                            '<div class="alert alert-info alert-dismissible fade show" role="alert">',
+                            '   <i class="fas fa-info-circle me-2"></i> Item removed from cart!',
+                            '   <button type="button" class="btn-close" data-bs-dismiss="alert"></button>',
+                        '</div>'
+                        ].join('');
+                        
+                        document.querySelector('.container').prepend(alertPlaceholder);
+                        
+                        // Remove alert after 3 seconds
+                        setTimeout(() => {
+                            const alert = bootstrap.Alert.getOrCreateInstance(alertPlaceholder.querySelector('.alert'));
+                            alert.close();
+                        }, 3000);
+                        
+                        // Reload the page to reflect changes
+                        location.reload();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+            }
+        }
+        
+        // Update cart summary function
+        function updateCartSummary() {
+            fetch('/cart-summary/', {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const summary = document.querySelector('.cart-summary');
+                    const rows = summary.querySelectorAll('.summary-item');
+                    if (rows[0]) rows[0].querySelector('span:last-child').textContent = '$' + data.subtotal;
+                    if (rows[1]) rows[1].querySelector('span:last-child').textContent = '$' + data.shipping;
+                    if (rows[2]) rows[2].querySelector('span:last-child').textContent = '$' + data.tax;
+                    summary.querySelector('.summary-total span:last-child').textContent = '$' + data.total;
+                }
+            })
+            .catch(error => { console.error('Error:', error); });
+        }
+        
+        // Initialize tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</html>

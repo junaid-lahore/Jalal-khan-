@@ -1,0 +1,239 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-truck"></i> Track Your Order</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>Order Information</h5>
+                            <p><strong>Order Number:</strong> {{ order.order_number }}</p>
+                            <p><strong>Order Date:</strong> {{ order.created_at|date:"F d, Y" }}</p>
+                            <p><strong>Total Amount:</strong> ${{ order.total_amount|floatformat:2 }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Current Status</h5>
+                            <p><strong>Status:</strong> 
+                                <span class="badge 
+                                    {% if order.status == 'pending' %}bg-warning
+                                    {% elif order.status == 'confirmed' %}bg-info
+                                    {% elif order.status == 'processing' %}bg-primary
+                                    {% elif order.status == 'shipped' %}bg-secondary
+                                    {% elif order.status == 'delivered' %}bg-success
+                                    {% elif order.status == 'completed' %}bg-success
+                                    {% elif order.status == 'cancelled' %}bg-danger
+                                    {% endif %}">
+                                    {{ order.get_status_display }}
+                                </span>
+                            </p>
+                            <p><strong>Payment:</strong> 
+                                <span class="badge 
+                                    {% if order.payment_status == 'pending' %}bg-warning
+                                    {% elif order.payment_status == 'paid' %}bg-success
+                                    {% elif order.payment_status == 'failed' %}bg-danger
+                                    {% elif order.payment_status == 'refunded' %}bg-info
+                                    {% endif %}">
+                                    {{ order.get_payment_status_display }}
+                                </span>
+                            </p>
+                            <p><strong>Last Updated:</strong> {{ order.updated_at|date:"F d, Y g:i A" }}</p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h5>Order Progress</h5>
+                    <div class="order-tracking mt-4">
+                        <div class="row">
+                            {% for step in status_steps %}
+                            <div class="col text-center">
+                                <div class="tracking-step {% if step.completed %}completed{% endif %} {% if order.status == step.status %}current{% endif %}">
+                                    <div class="step-icon">
+                                        {% if step.completed %}
+                                            <i class="fas fa-check-circle"></i>
+                                        {% elif order.status == step.status %}
+                                            <i class="fas fa-clock"></i>
+                                        {% else %}
+                                            <i class="far fa-circle"></i>
+                                        {% endif %}
+                                    </div>
+                                    <div class="step-title">{{ step.name }}</div>
+                                </div>
+                                {% if not forloop.last %}
+                                <div class="step-line {% if step.completed %}completed{% endif %}"></div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5>Order Items</h5>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Quantity</th>
+                                        <th>Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in order.items.all %}
+                                    <tr>
+                                        <td>{{ item.product.name }}</td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td>${{ item.total_price|floatformat:2 }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h6>Shipping Address</h6>
+                            <p class="text-muted">{{ order.shipping_address|linebreaks }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Estimated Delivery</h6>
+                            <p class="text-muted">
+                                {% if order.status == 'shipped' %}
+                                    1-2 business days
+                                {% elif order.status == 'processing' %}
+                                    3-5 business days
+                                {% elif order.status in 'confirmed,pending' %}
+                                    5-7 business days
+                                {% elif order.status == 'delivered' %}
+                                    Delivered
+                                {% else %}
+                                    To be updated
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-primary me-2">
+                            <i class="fas fa-receipt"></i> View Full Details
+                        </a>
+                        <a href="{% url 'my_orders' %}" class="btn btn-outline-secondary me-2">
+                            <i class="fas fa-list"></i> All Orders
+                        </a>
+                        {% if order.status in 'delivered,completed' %}
+                        <button class="btn btn-success" onclick="confirmDelivery({{ order.id }})">
+                            <i class="fas fa-thumbs-up"></i> Confirm Delivery
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.order-tracking {
+    position: relative;
+}
+
+.tracking-step {
+    position: relative;
+    padding: 10px 0;
+}
+
+.step-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    color: #6c757d;
+    font-size: 18px;
+}
+
+.tracking-step.completed .step-icon {
+    background-color: #28a745;
+    color: white;
+}
+
+.tracking-step.current .step-icon {
+    background-color: #007bff;
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+.step-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+.tracking-step.completed .step-title {
+    color: #28a745;
+}
+
+.tracking-step.current .step-title {
+    color: #007bff;
+}
+
+.step-line {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    right: -50%;
+    height: 2px;
+    background-color: #e9ecef;
+    z-index: -1;
+}
+
+.step-line.completed {
+    background-color: #28a745;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+    }
+}
+</style>
+
+<script>
+function confirmDelivery(orderId) {
+    if (confirm('Confirm that you have received your order?')) {
+        fetch(`/confirm-delivery/${orderId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Delivery confirmed! Thank you for your order.');
+                location.reload();
+            } else {
+                alert('Failed to confirm delivery');
+            }
+        });
+    }
+}
+</script>
+{% endblock %}

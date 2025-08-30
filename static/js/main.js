@@ -281,15 +281,41 @@ function performSearch() {
 
 function updateCartCount() {
     const cartCountElement = document.getElementById('cartCount');
-    if (cartCountElement) {
+    if (cartCountElement && cartItems > 0) {
         cartCountElement.textContent = cartItems;
     }
 }
 
-function addToCart() {
-    cartItems++;
-    updateCartCount();
-    showNotification('Item added to cart!', 'success');
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+}
+
+function addToCart(productId, quantity = 1) {
+    const csrfToken = getCookie('csrftoken');
+    fetch(`/add-to-cart/${productId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRFToken': csrfToken || ''
+        },
+        body: JSON.stringify({ quantity })
+    })
+    .then(res => res.ok ? res.json() : Promise.reject(res))
+    .then(data => {
+        if (data && data.success) {
+            const cartCountElement = document.getElementById('cartCount');
+            if (cartCountElement && typeof data.cart_count !== 'undefined') {
+                cartCountElement.textContent = data.cart_count;
+            }
+            showNotification('Item added to cart!', 'success');
+        }
+    })
+    .catch(() => {
+        showNotification('Failed to add to cart. Please login and try again.', 'error');
+    });
 }
 
 function addToWishlist() {

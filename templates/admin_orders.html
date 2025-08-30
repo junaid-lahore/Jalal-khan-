@@ -1,0 +1,209 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4><i class="fas fa-cog"></i> Order Management (Admin)</h4>
+                    <form method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Process Orders
+                        </button>
+                    </form>
+                </div>
+                <div class="card-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <!-- Order Statistics -->
+                    <div class="row mb-4">
+                        <div class="col-md-2">
+                            <div class="card bg-warning text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ status_counts.pending|default:0 }}</h3>
+                                    <small>Pending</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="card bg-info text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ status_counts.confirmed|default:0 }}</h3>
+                                    <small>Confirmed</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ status_counts.processing|default:0 }}</h3>
+                                    <small>Processing</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="card bg-secondary text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ status_counts.shipped|default:0 }}</h3>
+                                    <small>Shipped</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="card bg-success text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ status_counts.delivered|default:0 }}</h3>
+                                    <small>Delivered</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="card bg-dark text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ status_counts.completed|default:0 }}</h3>
+                                    <small>Completed</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5>Recent Orders</h5>
+                    {% if orders %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Payment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    <td><strong>{{ order.order_number }}</strong></td>
+                                    <td>{{ order.customer_name }}</td>
+                                    <td>{{ order.created_at|date:"M d, Y H:i" }}</td>
+                                    <td>${{ order.total_amount|floatformat:2 }}</td>
+                                    <td>
+                                        <span class="badge 
+                                            {% if order.status == 'pending' %}bg-warning
+                                            {% elif order.status == 'confirmed' %}bg-info
+                                            {% elif order.status == 'processing' %}bg-primary
+                                            {% elif order.status == 'shipped' %}bg-secondary
+                                            {% elif order.status == 'delivered' %}bg-success
+                                            {% elif order.status == 'completed' %}bg-success
+                                            {% elif order.status == 'cancelled' %}bg-danger
+                                            {% endif %}">
+                                            {{ order.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge 
+                                            {% if order.payment_status == 'pending' %}bg-warning
+                                            {% elif order.payment_status == 'paid' %}bg-success
+                                            {% elif order.payment_status == 'failed' %}bg-danger
+                                            {% elif order.payment_status == 'refunded' %}bg-info
+                                            {% endif %}">
+                                            {{ order.get_payment_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-sm btn-outline-primary"
+                                                    onclick="advanceOrder({{ order.id }}, '{{ order.status }}')"
+                                                    {% if order.status == 'completed' or order.status == 'cancelled' %}disabled{% endif %}>
+                                                <i class="fas fa-arrow-right"></i>
+                                            </button>
+                                            <a href="{% url 'order_detail' order.id %}" class="btn btn-sm btn-outline-info">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted">No orders found</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="alert alert-info mt-4">
+                        <h6><i class="fas fa-info-circle"></i> Automated Processing Rules</h6>
+                        <ul class="mb-0">
+                            <li><strong>Confirmed → Processing:</strong> After 1 hour (if paid)</li>
+                            <li><strong>Processing → Shipped:</strong> After 2 days</li>
+                            <li><strong>Shipped → Delivered:</strong> After 3-7 days (random)</li>
+                            <li><strong>Delivered → Completed:</strong> After 7 days (if not manually confirmed)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6>Manual Commands</h6>
+                        <code>python manage.py process_orders --auto</code> - Auto-process all orders<br>
+                        <code>python manage.py process_orders --order-id=123</code> - Process specific order<br>
+                        <code>python manage.py process_orders</code> - Show order overview
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function advanceOrder(orderId, currentStatus) {
+    const statusProgression = {
+        'pending': 'confirmed',
+        'confirmed': 'processing',
+        'processing': 'shipped',
+        'shipped': 'delivered',
+        'delivered': 'completed'
+    };
+    
+    const nextStatus = statusProgression[currentStatus];
+    if (!nextStatus) {
+        alert('Order cannot be advanced further');
+        return;
+    }
+    
+    if (confirm(`Advance order to ${nextStatus.toUpperCase()}?`)) {
+        fetch(`/admin/advance-order/${orderId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                'status': nextStatus
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Order status updated successfully');
+                location.reload();
+            } else {
+                alert('Failed to update order status');
+            }
+        });
+    }
+}
+</script>
+{% endblock %}
