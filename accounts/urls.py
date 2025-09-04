@@ -53,6 +53,7 @@ urlpatterns = [
     path('fashion/', views.fashion_view, name='fashion'),
     path('home/', views.home_view, name='home'),
     path('sports/', views.sports_view, name='sports'),
+    path('organic/', views.organic_view, name='organic'),
     path('deals/', views.deals_view, name='deals'),
     path('beauty/', views.beauty_view, name='beauty'),
     path('beauty.html', views.beauty_view),

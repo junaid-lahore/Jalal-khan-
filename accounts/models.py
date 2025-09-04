@@ -94,23 +94,30 @@ class Product(models.Model):
     CATEGORY_CHOICES = [
         ('electronics', 'Electronics'),
         ('fashion', 'Fashion'),
-        ('home', 'Home & Living'),
+        ('home', 'Cleaning Products'),
         ('sports', 'Sports'),
         ('beauty', 'Beauty'),
         ('automotive', 'Automotive'),
+        ('organic', 'Organic Food'),
+        ('deals', 'Flash Deals'),
         ('general', 'General'),
     ]
-    
+
     seller = models.ForeignKey(SellerProfile, on_delete=models.CASCADE, related_name='products')
     name = models.CharField(max_length=200)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField()
+    specifications = models.TextField(blank=True, null=True)
+    shipping_info = models.TextField(blank=True, null=True)
+    key_features = models.TextField(blank=True, null=True)
     image = models.ImageField(upload_to='products/', blank=True, null=True)
     category = models.CharField(max_length=50, choices=CATEGORY_CHOICES, default='general')
+    subcategory = models.CharField(max_length=50, blank=True, null=True)
     stock_quantity = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    flash_deal_ends_at = models.DateTimeField(blank=True, null=True)
 
     def __str__(self):
         return self.name
@@ -118,6 +125,21 @@ class Product(models.Model):
     @property
     def in_stock(self):
         return self.stock_quantity > 0
+
+    @property
+    def is_flash_deal(self):
+        return (self.category == 'deals') or (self.subcategory == 'flash_sale')
+
+    @property
+    def is_flash_active(self):
+        from django.utils import timezone as _tz
+        return self.is_flash_deal and self.flash_deal_ends_at and self.flash_deal_ends_at > _tz.now()
+
+
+class ProductImage(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images')
+    image = models.ImageField(upload_to='products/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
 
 
 class CartItem(models.Model):

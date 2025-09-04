@@ -19,7 +19,7 @@
             <div class="row align-items-center">
                 <div class="col-md-8">
                     <small class="me-4">📞 24/7 Customer Support: +1-800-SHOP-NOW</small>
-                    <small>🚚 Free shipping on orders over $50</small>
+                    <small>🚚 Free shipping on orders over Rs. 50</small>
                 </div>
                 <div class="col-md-4 text-end">
                     <small class="me-2">Follow us:</small>
@@ -91,6 +91,13 @@
             <div>
                 <span class="text-muted">Showing {{ products.count }} results for Beauty</span>
             </div>
+            <div class="btn-group" role="group" aria-label="Subcategory filters">
+                <a href="{% url 'beauty' %}" class="btn btn-outline-primary btn-sm {% if not selected_subcategory %}active{% endif %}">All</a>
+                <a href="{% url 'beauty' %}?sub=skincare" class="btn btn-outline-primary btn-sm {% if selected_subcategory == 'skincare' %}active{% endif %}">Skincare</a>
+                <a href="{% url 'beauty' %}?sub=makeup" class="btn btn-outline-primary btn-sm {% if selected_subcategory == 'makeup' %}active{% endif %}">Makeup</a>
+                <a href="{% url 'beauty' %}?sub=haircare" class="btn btn-outline-primary btn-sm {% if selected_subcategory == 'haircare' %}active{% endif %}">Hair Care</a>
+                <a href="{% url 'beauty' %}?sub=fragrance" class="btn btn-outline-primary btn-sm {% if selected_subcategory == 'fragrance' %}active{% endif %}">Fragrance</a>
+            </div>
         </div>
         <div class="row g-4">
             {% for product in products %}
@@ -115,7 +122,7 @@
                         <h6 class="card-title">{{ product.name }}</h6>
                         <p class="text-muted small">{{ product.description|truncatewords:10 }}</p>
                         <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">${{ product.price }}</span>
+                            <span class="h6 text-primary">Rs. {{ product.price }}</span>
                             <div class="d-flex align-items-center">
                                 <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-secondary btn-sm me-2" title="View">
                                     <i class="bi bi-eye"></i>

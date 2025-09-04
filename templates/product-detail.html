@@ -20,7 +20,7 @@
             <div class="row align-items-center">
                 <div class="col-md-8">
                     <small class="me-4">📞 24/7 Customer Support: +1-800-SHOP-NOW</small>
-                    <small>🚚 Free shipping on orders over $50</small>
+                    <small>🚚 Free shipping on orders over Rs. 50</small>
                 </div>
                 <div class="col-md-4 text-end">
                     <small class="me-2">Follow us:</small>
@@ -95,6 +95,11 @@
                         {% if product.image %}
                         <img id="mainProductImage" src="{{ product.image.url }}"
                              alt="{{ product.name }}" class="img-fluid rounded-4 shadow-sm w-100" style="height: 500px; object-fit: cover;">
+                        {% elif product.images.all %}
+                        {% with first_image=product.images.all.0 %}
+                        <img id="mainProductImage" src="{{ first_image.image.url }}"
+                             alt="{{ product.name }}" class="img-fluid rounded-4 shadow-sm w-100" style="height: 500px; object-fit: cover;">
+                        {% endwith %}
                         {% else %}
                         <img id="mainProductImage" src="{% static 'placeholder.svg' %}"
                              alt="{{ product.name }}" class="img-fluid rounded-4 shadow-sm w-100" style="height: 500px; object-fit: cover;">
@@ -106,26 +111,16 @@
                     
                     <!-- Thumbnail Images -->
                     <div class="row g-2">
+                        {% if product.image %}
                         <div class="col-3">
-                            <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=200&h=200&fit=crop&auto=format" 
-                                 alt="View 1" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;"
-                                 onclick="changeMainImage(this.src)">
+                            <img src="{{ product.image.url }}" alt="Thumbnail" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;" onclick="changeMainImage(this.src)">
                         </div>
+                        {% endif %}
+                        {% for img in product.images.all %}
                         <div class="col-3">
-                            <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=200&h=200&fit=crop&auto=format" 
-                                 alt="View 2" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;"
-                                 onclick="changeMainImage(this.src)">
+                            <img src="{{ img.image.url }}" alt="Thumbnail" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;" onclick="changeMainImage(this.src)">
                         </div>
-                        <div class="col-3">
-                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&h=200&fit=crop&auto=format" 
-                                 alt="View 3" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;"
-                                 onclick="changeMainImage(this.src)">
-                        </div>
-                        <div class="col-3">
-                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200&h=200&fit=crop&auto=format" 
-                                 alt="View 4" class="img-fluid rounded thumbnail-img" style="height: 100px; object-fit: cover; cursor: pointer;"
-                                 onclick="changeMainImage(this.src)">
-                        </div>
+                        {% endfor %}
                     </div>
                 </div>
             </div>
@@ -153,7 +148,7 @@
                     <!-- Price -->
                     <div class="price-section mb-4">
                         <div class="d-flex align-items-center mb-2">
-                            <span class="display-6 fw-bold text-primary me-3">${{ product.price }}</span>
+                            <span class="display-6 fw-bold text-primary me-3">Rs. {{ product.price }}</span>
                         </div>
                         <p class="text-success mb-0">
                             <i class="bi bi-truck"></i> Free shipping on this item
@@ -164,16 +159,18 @@
                     </div>
 
                     <!-- Key Features -->
+                    {% if product.key_features %}
                     <div class="features mb-4">
                         <h5 class="fw-bold">Key Features:</h5>
                         <ul class="list-unstyled">
-                            <li><i class="bi bi-check-circle text-success me-2"></i> Active Noise Cancellation</li>
-                            <li><i class="bi bi-check-circle text-success me-2"></i> 30-hour Battery Life</li>
-                            <li><i class="bi bi-check-circle text-success me-2"></i> Bluetooth 5.0 Connectivity</li>
-                            <li><i class="bi bi-check-circle text-success me-2"></i> Premium Sound Quality</li>
-                            <li><i class="bi bi-check-circle text-success me-2"></i> Comfortable Over-Ear Design</li>
+                            {% for line in product.key_features.splitlines %}
+                            {% if line.strip %}
+                            <li><i class="bi bi-check-circle text-success me-2"></i> {{ line }}</li>
+                            {% endif %}
+                            {% endfor %}
                         </ul>
                     </div>
+                    {% endif %}
 
                     <!-- Options -->
                     <div class="product-options mb-4">
@@ -279,27 +276,7 @@
             <div class="tab-pane fade show active" id="description" role="tabpanel">
                 <div class="py-4">
                     <h4 class="fw-bold mb-3">Product Description</h4>
-                    <p>Experience premium audio quality with these state-of-the-art wireless headphones. Featuring advanced noise cancellation technology, these headphones deliver crystal-clear sound while blocking out unwanted ambient noise.</p>
-                    
-                    <h5 class="fw-bold mt-4 mb-3">Features & Benefits:</h5>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <ul>
-                                <li>Active Noise Cancellation (ANC)</li>
-                                <li>Hi-Res Audio Certification</li>
-                                <li>Quick Charge Technology</li>
-                                <li>Foldable Design</li>
-                            </ul>
-                        </div>
-                        <div class="col-md-6">
-                            <ul>
-                                <li>Touch Controls</li>
-                                <li>Voice Assistant Compatible</li>
-                                <li>Multi-Device Connectivity</li>
-                                <li>Premium Materials</li>
-                            </ul>
-                        </div>
-                    </div>
+                    <p>{{ product.description|linebreaks }}</p>
                 </div>
             </div>
             
@@ -307,42 +284,11 @@
             <div class="tab-pane fade" id="specifications" role="tabpanel">
                 <div class="py-4">
                     <h4 class="fw-bold mb-3">Technical Specifications</h4>
-                    <table class="table table-striped">
-                        <tbody>
-                            <tr>
-                                <td><strong>Brand</strong></td>
-                                <td>AudioTech Pro</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Model</strong></td>
-                                <td>ATX-500 Wireless</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Driver Size</strong></td>
-                                <td>40mm Dynamic</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Frequency Response</strong></td>
-                                <td>20Hz - 20kHz</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Battery Life</strong></td>
-                                <td>30 hours (ANC off), 24 hours (ANC on)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Charging Time</strong></td>
-                                <td>3 hours (full charge), 15 min (3 hour playback)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Weight</strong></td>
-                                <td>250g</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Connectivity</strong></td>
-                                <td>Bluetooth 5.0, 3.5mm jack</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    {% if product.specifications %}
+                    <pre class="bg-light p-3 rounded" style="white-space: pre-wrap;">{{ product.specifications }}</pre>
+                    {% else %}
+                    <p class="text-muted">No specifications provided.</p>
+                    {% endif %}
                 </div>
             </div>
             
@@ -435,26 +381,11 @@
             <div class="tab-pane fade" id="shipping" role="tabpanel">
                 <div class="py-4">
                     <h4 class="fw-bold mb-3">Shipping & Returns</h4>
-                    
-                    <div class="row">
-                        <div class="col-md-6">
-                            <h5 class="fw-bold">Delivery Options</h5>
-                            <ul>
-                                <li><strong>Standard Delivery:</strong> 2-3 business days (FREE)</li>
-                                <li><strong>Express Delivery:</strong> 1-2 business days ($9.99)</li>
-                                <li><strong>Next Day Delivery:</strong> Order before 2PM ($19.99)</li>
-                            </ul>
-                        </div>
-                        <div class="col-md-6">
-                            <h5 class="fw-bold">Return Policy</h5>
-                            <ul>
-                                <li>30-day return window</li>
-                                <li>Free returns for defective items</li>
-                                <li>Items must be in original condition</li>
-                                <li>Return shipping fee may apply</li>
-                            </ul>
-                        </div>
-                    </div>
+                    {% if product.shipping_info %}
+                    <pre class="bg-light p-3 rounded" style="white-space: pre-wrap;">{{ product.shipping_info }}</pre>
+                    {% else %}
+                    <p class="text-muted">Seller has not added shipping details.</p>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -480,7 +411,7 @@
                             <small class="text-muted">(4.6)</small>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">$79.99</span>
+                            <span class="h6 text-primary">Rs. 79.99</span>
                             <button class="btn btn-primary btn-sm" disabled>
                                 View Details
                             </button>
@@ -505,7 +436,7 @@
                             <small class="text-muted">(4.9)</small>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">$39.99</span>
+                            <span class="h6 text-primary">Rs. 39.99</span>
                             <button class="btn btn-primary btn-sm" disabled>
                                 View Details
                             </button>
@@ -530,7 +461,7 @@
                             <small class="text-muted">(4.7)</small>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">$199.99</span>
+                            <span class="h6 text-primary">Rs. 199.99</span>
                             <button class="btn btn-primary btn-sm" disabled>
                                 View Details
                             </button>
@@ -555,7 +486,7 @@
                             <small class="text-muted">(4.8)</small>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">$299.99</span>
+                            <span class="h6 text-primary">Rs. 299.99</span>
                             <button class="btn btn-primary btn-sm" disabled>
                                 View Details
                             </button>

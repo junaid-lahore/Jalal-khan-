@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Premium jewelry collection illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="0.5" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="diamond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#93c5fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <!-- soft shapes -->
+  <g fill="#fff" opacity="0.12">
+    <circle cx="150" cy="120" r="26"/>
+    <circle cx="260" cy="180" r="14"/>
+    <circle cx="1040" cy="150" r="24"/>
+    <circle cx="1120" cy="210" r="14"/>
+  </g>
+  <!-- Necklace arc -->
+  <path d="M200,520 C420,360 780,360 1000,520" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" opacity="0.95"/>
+  <circle cx="200" cy="520" r="10" fill="url(#gold)"/>
+  <circle cx="1000" cy="520" r="10" fill="url(#gold)"/>
+  <!-- Pendant base -->
+  <g transform="translate(560,430)">
+    <ellipse cx="40" cy="180" rx="140" ry="18" fill="#000" opacity="0.18"/>
+    <circle cx="40" cy="40" r="38" fill="url(#gold)" stroke="#b45309" stroke-width="4"/>
+    <path d="M40 70 L80 200 L0 200 Z" fill="url(#diamond)" stroke="#60a5fa" stroke-width="4"/>
+    <!-- diamond facets -->
+    <path d="M40 90 L70 160 L10 160 Z" fill="#bfdbfe" opacity="0.8"/>
+    <path d="M40 70 L58 106 L22 106 Z" fill="#e0f2fe"/>
+  </g>
+  <!-- Ring set -->
+  <g transform="translate(280,420)">
+    <ellipse cx="0" cy="170" rx="120" ry="16" fill="#000" opacity="0.15"/>
+    <circle cx="0" cy="100" r="70" fill="none" stroke="url(#gold)" stroke-width="18"/>
+    <circle cx="36" cy="76" r="16" fill="#fff" opacity="0.9"/>
+    <path d="M-26 38 L 26 38 L 0 0 Z" fill="url(#diamond)" stroke="#60a5fa" stroke-width="4"/>
+  </g>
+  <!-- Earrings -->
+  <g transform="translate(900,370)">
+    <ellipse cx="0" cy="180" rx="90" ry="14" fill="#000" opacity="0.12"/>
+    <rect x="-10" y="0" width="20" height="70" rx="10" fill="url(#gold)"/>
+    <circle cx="0" cy="120" r="34" fill="none" stroke="url(#gold)" stroke-width="10"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#fff" opacity="0.9">
+    <path d="M1080 120 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 z"/>
+    <path d="M180 220 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+  </g>
+  <text x="60" y="750" fill="#fff" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="40" opacity="0.95">Premium Jewelry Collections</text>
+</svg>

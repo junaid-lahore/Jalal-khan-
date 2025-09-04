@@ -78,10 +78,89 @@ class SellerRegistrationForm(forms.ModelForm):
         return instance
 
 
+class MultiFileInput(forms.ClearableFileInput):
+    allow_multiple_selected = True
+
+
+class MultiFileField(forms.FileField):
+    def clean(self, data, initial=None):
+        if data in self.empty_values:
+            return []
+        files = list(data) if isinstance(data, (list, tuple)) else [data]
+        cleaned = []
+        for f in files:
+            cleaned.append(super().clean(f, initial))
+        return cleaned
+
+
+SUBCATEGORY_OPTIONS = {
+    'organic': [
+        ('', 'Select Subcategory'),
+        ('desi_ghee', 'Desi Ghee'),
+        ('honey', 'Honey'),
+        ('noodles', 'Noodles'),
+    ],
+    'fashion': [
+        ('', 'Select Subcategory'),
+        ('artificial_jewellery', 'Artificial Jewellery'),
+    ],
+    'sports': [
+        ('', 'Select Subcategory'),
+        ('fitness', 'Fitness'),
+        ('outdoor', 'Outdoor'),
+        ('team_sports', 'Team Sports'),
+    ],
+    'home': [
+        ('', 'Select Subcategory'),
+        ('detergents', 'Detergents'),
+        ('dishwash', 'Dishwash'),
+        ('floor_cleaner', 'Floor Cleaner'),
+        ('bathroom_cleaner', 'Bathroom Cleaner'),
+    ],
+    'beauty': [
+        ('', 'Select Subcategory'),
+        ('skincare', 'Skincare'),
+        ('makeup', 'Makeup'),
+        ('haircare', 'Hair Care'),
+        ('fragrance', 'Fragrance'),
+    ],
+    'automotive': [
+        ('', 'Select Subcategory'),
+        ('car_accessories', 'Car Accessories'),
+        ('bike_accessories', 'Bike Accessories'),
+        ('lubricants', 'Lubricants & Oils'),
+        ('car_care', 'Car Care'),
+    ],
+    'electronics': [
+        ('', 'Select Subcategory'),
+        ('mobiles', 'Mobiles'),
+        ('laptops', 'Laptops'),
+        ('audio', 'Audio'),
+        ('accessories', 'Accessories'),
+    ],
+    'deals': [
+        ('', 'Select Subcategory'),
+        ('flash_sale', 'Flash Sale'),
+        ('clearance', 'Clearance'),
+    ],
+}
+
+
 class ProductForm(forms.ModelForm):
+    images = MultiFileField(
+        widget=MultiFileInput(attrs={'class': 'form-control', 'multiple': True}),
+        required=False,
+        help_text='You can select multiple images'
+    )
+    subcategory = forms.ChoiceField(
+        choices=[('', 'Select Subcategory')],
+        required=False,
+        widget=forms.Select(attrs={'class': 'form-select'})
+    )
+
     class Meta:
         model = Product
-        fields = ['name', 'price', 'description', 'image', 'category', 'stock_quantity']
+        fields = ['name', 'price', 'description', 'specifications', 'shipping_info', 'key_features', 'image', 'images', 'category', 'subcategory', 'stock_quantity', 'flash_deal_ends_at']
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'form-control',
@@ -89,7 +168,7 @@ class ProductForm(forms.ModelForm):
             }),
             'price': forms.NumberInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Enter price',
+                'placeholder': 'Enter price (Rs.)',
                 'step': '0.01',
                 'min': '0'
             }),
@@ -97,6 +176,21 @@ class ProductForm(forms.ModelForm):
                 'class': 'form-control',
                 'rows': 4,
                 'placeholder': 'Enter product description'
+            }),
+            'specifications': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Enter technical specifications, materials, size, etc.'
+            }),
+            'shipping_info': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 3,
+                'placeholder': 'Enter shipping details (delivery time, return policy, etc.)'
+            }),
+            'key_features': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 3,
+                'placeholder': 'List key features, one per line'
             }),
             'image': forms.FileInput(attrs={
                 'class': 'form-control'
@@ -109,9 +203,35 @@ class ProductForm(forms.ModelForm):
                 'placeholder': 'Enter stock quantity',
                 'min': '0'
             }),
+            'flash_deal_ends_at': forms.DateTimeInput(attrs={
+                'class': 'form-control',
+                'type': 'datetime-local'
+            }),
         }
-    
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Set category choices from Product model
-        self.fields['category'].choices = Product.CATEGORY_CHOICES
+        # Restrict categories to navbar set
+        ALLOWED_CATEGORY_CHOICES = [
+            ('organic', 'Organic Food'),
+            ('fashion', 'Fashion'),
+            ('home', 'Cleaning Products'),
+            ('sports', 'Sports'),
+            ('beauty', 'Beauty'),
+            ('automotive', 'Automotive'),
+            ('electronics', 'Electronics'),
+            ('deals', 'Flash Deals'),
+        ]
+        self.fields['category'].choices = ALLOWED_CATEGORY_CHOICES
+
+        # Set subcategory choices dynamically based on selected category
+        selected_category = None
+        if self.data.get('category'):
+            selected_category = self.data.get('category')
+        elif self.instance and getattr(self.instance, 'category', None):
+            selected_category = self.instance.category
+
+        if selected_category in SUBCATEGORY_OPTIONS:
+            self.fields['subcategory'].choices = SUBCATEGORY_OPTIONS[selected_category]
+        else:
+            self.fields['subcategory'].choices = [('', 'No subcategories')]

@@ -1,10 +1,11 @@
 {% load static %}
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home & Living - GlobalMart</title>
+    <title>Cleaning Products - GlobalMart</title>
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -20,7 +21,7 @@
             <div class="row align-items-center">
                 <div class="col-md-8">
                     <small class="me-4">📞 24/7 Customer Support: +1-800-SHOP-NOW</small>
-                    <small>🚚 Free shipping on orders over $50</small>
+                    <small>🚚 Free shipping on orders over Rs. 50</small>
                 </div>
                 <div class="col-md-4 text-end">
                     <small class="me-2">Follow us:</small>
@@ -52,7 +53,7 @@
                 <!-- Search Bar -->
                 <div class="col-md-6">
                     <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Search home & living..." id="searchInput">
+                        <input type="text" class="form-control" placeholder="Search cleaning products..." id="searchInput">
                         <button class="btn btn-outline-secondary" type="button" id="searchBtn">
                             <i class="bi bi-search"></i>
                         </button>
@@ -75,22 +76,29 @@
         </div>
     </header>
 
-    <!-- Home & Living Hero -->
-    <section class="bg-gradient text-white py-5" style="background: linear-gradient(135deg, #10b981, #059669);">
-        <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="container mt-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Cleaning Products</li>
+        </ol>
+    </nav>
+
+    <!-- Cleaning Products Hero -->
+    <section class="cleaning-hero text-white py-5 position-relative" style="background: linear-gradient(135deg, #2563eb, #06b6d4);">
+        <div class="container position-relative">
             <div class="row align-items-center">
                 <div class="col-lg-8">
-                    <h1 class="display-4 fw-bold mb-3">🏠 Home & Living</h1>
-                    <p class="lead mb-4">Transform your space with furniture, decor, and home essentials</p>
+                    <h1 class="display-4 fw-bold mb-3">🧼 Cleaning Products</h1>
+                    <p class="lead mb-4">Detergents, dishwash, floor and bathroom cleaners for a spotless home</p>
                     <div class="d-flex gap-3 mb-4">
                         <span class="badge bg-white text-primary fs-6">{{ products.count }}+ Items</span>
                         <span class="badge bg-white text-primary fs-6">Best Prices</span>
-                        <span class="badge bg-white text-primary fs-6">Free Delivery</span>
+                        <span class="badge bg-white text-primary fs-6">Fast Delivery</span>
                     </div>
                 </div>
                 <div class="col-lg-4 text-center">
-                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&h=500&fit=crop&auto=format" 
-                         alt="Home & Living" class="img-fluid rounded-4 shadow-lg">
+                    <img src="{% static 'images/cleaning-hero.svg' %}" alt="Cleaning supplies" class="img-fluid rounded-4 shadow-lg" loading="lazy" onerror="this.onerror=null; this.src='{% static 'placeholder.svg' %}';">
                 </div>
             </div>
         </div>
@@ -98,6 +106,18 @@
 
     <!-- Products Grid -->
     <section class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="text-muted">Showing {{ products.count }} results for Cleaning Products</span>
+            </div>
+            <div class="btn-group" role="group" aria-label="Subcategory filters">
+                <a href="{% url 'home' %}" class="btn btn-outline-success btn-sm {% if not selected_subcategory %}active{% endif %}">All</a>
+                <a href="{% url 'home' %}?sub=detergents" class="btn btn-outline-success btn-sm {% if selected_subcategory == 'detergents' %}active{% endif %}">Detergents</a>
+                <a href="{% url 'home' %}?sub=dishwash" class="btn btn-outline-success btn-sm {% if selected_subcategory == 'dishwash' %}active{% endif %}">Dishwash</a>
+                <a href="{% url 'home' %}?sub=floor_cleaner" class="btn btn-outline-success btn-sm {% if selected_subcategory == 'floor_cleaner' %}active{% endif %}">Floor Cleaner</a>
+                <a href="{% url 'home' %}?sub=bathroom_cleaner" class="btn btn-outline-success btn-sm {% if selected_subcategory == 'bathroom_cleaner' %}active{% endif %}">Bathroom Cleaner</a>
+            </div>
+        </div>
         <div class="row g-4">
             {% for product in products %}
             <div class="col-lg-4 col-md-6">
@@ -125,13 +145,13 @@
                             <small class="text-muted">(4.5) 0 reviews</small>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">${{ product.price }}</span>
+                            <span class="h6 text-success">Rs. {{ product.price }}</span>
                             <div class="d-flex align-items-center">
                                 <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-secondary btn-sm me-2" title="View">
                                     <i class="bi bi-eye"></i>
                                 </a>
                                 {% if product.stock_quantity > 0 %}
-                                <button class="btn btn-primary btn-sm add-to-cart" data-product-id="{{ product.id }}">
+                                <button class="btn btn-success btn-sm add-to-cart" data-product-id="{{ product.id }}">
                                     <i class="bi bi-cart-plus"></i>
                                 </button>
                                 {% else %}
@@ -148,8 +168,8 @@
             <div class="col-12 text-center py-5">
                 <div class="text-muted">
                     <i class="bi bi-search display-1"></i>
-                    <h4 class="mt-3">No home products found</h4>
-                    <p>Check back later for new home products!</p>
+                    <h4 class="mt-3">No cleaning products found</h4>
+                    <p>Check back later for new cleaning products!</p>
                 </div>
             </div>
             {% endfor %}

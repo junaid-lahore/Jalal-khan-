@@ -13,7 +13,7 @@
         <div class="card-body">
           <div class="mb-4">
             <p class="mb-1"><strong>Customer:</strong> {{ order.customer_name }} ({{ order.customer_email }})</p>
-            <p class="mb-1"><strong>Total Amount:</strong> ${{ order.total_amount|floatformat:2 }}</p>
+            <p class="mb-1"><strong>Total Amount:</strong> Rs. {{ order.total_amount|floatformat:2 }}</p>
             <p class="mb-0"><strong>Current Status:</strong> {{ order.get_status_display }} • {{ order.get_payment_status_display }}</p>
           </div>
 

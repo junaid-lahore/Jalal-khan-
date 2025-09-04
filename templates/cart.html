@@ -259,8 +259,8 @@
                     {% endif %}
                     <div class="ms-3">
                         <h5 class="mb-1">{{ item.product.name }}</h5>
-                        <p class="text-muted mb-0">Price: ${{ item.product.price }}</p>
-                        <small class="text-muted d-block">Item Total: $<span class="item-total-value">{{ item.total_price }}</span></small>
+                        <p class="text-muted mb-0">Price: Rs. {{ item.product.price }}</p>
+                        <small class="text-muted d-block">Item Total: Rs. <span class="item-total-value">{{ item.total_price }}</span></small>
                     </div>
                 </div>
 
@@ -293,22 +293,22 @@
                     
                     <div class="summary-item">
                         <span>Subtotal</span>
-                        <span>${{ cart_subtotal }}</span>
+                        <span>Rs. {{ cart_subtotal }}</span>
                     </div>
                     
                     <div class="summary-item">
                         <span>Shipping</span>
-                        <span>${{ shipping_cost }}</span>
+                        <span>Rs. {{ shipping_cost }}</span>
                     </div>
                     
                     <div class="summary-item">
                         <span>Tax</span>
-                        <span>${{ tax_amount }}</span>
+                        <span>Rs. {{ tax_amount }}</span>
                     </div>
                     
                     <div class="summary-item summary-total">
                         <span>Total</span>
-                        <span>${{ cart_total }}</span>
+                        <span>Rs. {{ cart_total }}</span>
                     </div>
                     
                     <div class="d-grid gap-2 mt-4">
@@ -443,10 +443,10 @@
                 if (data.success) {
                     const summary = document.querySelector('.cart-summary');
                     const rows = summary.querySelectorAll('.summary-item');
-                    if (rows[0]) rows[0].querySelector('span:last-child').textContent = '$' + data.subtotal;
-                    if (rows[1]) rows[1].querySelector('span:last-child').textContent = '$' + data.shipping;
-                    if (rows[2]) rows[2].querySelector('span:last-child').textContent = '$' + data.tax;
-                    summary.querySelector('.summary-total span:last-child').textContent = '$' + data.total;
+                    if (rows[0]) rows[0].querySelector('span:last-child').textContent = 'Rs. ' + data.subtotal;
+                    if (rows[1]) rows[1].querySelector('span:last-child').textContent = 'Rs. ' + data.shipping;
+                    if (rows[2]) rows[2].querySelector('span:last-child').textContent = 'Rs. ' + data.tax;
+                    summary.querySelector('.summary-total span:last-child').textContent = 'Rs. ' + data.total;
                 }
             })
             .catch(error => { console.error('Error:', error); });

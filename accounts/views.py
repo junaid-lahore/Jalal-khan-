@@ -7,6 +7,7 @@ from django.utils import timezone
 from datetime import timedelta
 import random
 import logging
+from django.db.models import Q
 
 from .models import User, Product, CartItem, SellerProfile, Order, OrderItem, Favorite
 from .forms import SellerRegistrationForm, ProductForm
@@ -17,7 +18,32 @@ logger = logging.getLogger(__name__)
 
 def index(request):
     featured_products = Product.objects.filter(is_active=True)[:8]
-    return render(request, 'index.html', {'featured_products': featured_products})
+    flash_deals = (
+        Product.objects.filter(is_active=True)
+        .filter(Q(category='deals') | Q(subcategory='flash_sale'))
+        .order_by('-updated_at')[:8]
+    )
+
+    # Recommended products: personalize if user has favorites, else show latest
+    recommended_products = Product.objects.filter(is_active=True).order_by('-created_at')[:8]
+    if request.user.is_authenticated:
+        fav_categories = list(
+            Favorite.objects.filter(user=request.user)
+            .values_list('product__category', flat=True)
+            .distinct()
+        )
+        if fav_categories:
+            recommended_products = (
+                Product.objects.filter(is_active=True, category__in=fav_categories)
+                .order_by('-created_at')[:8]
+            )
+
+    context = {
+        'featured_products': featured_products,
+        'flash_deals': flash_deals,
+        'recommended_products': recommended_products,
+    }
+    return render(request, 'index.html', context)
 
 
 @login_required
@@ -78,6 +104,22 @@ def add_product_view(request):
             product = form.save(commit=False)
             product.seller = seller_profile
             product.save()
+
+            # Save multiple images if provided
+            try:
+                images = form.cleaned_data.get('images') or request.FILES.getlist('images')
+                from .models import ProductImage
+                failed_count = 0
+                for img in images:
+                    try:
+                        ProductImage.objects.create(product=product, image=img)
+                    except Exception:
+                        failed_count += 1
+                if failed_count:
+                    messages.warning(request, f"{failed_count} additional image(s) could not be saved.")
+            except Exception:
+                messages.warning(request, "Additional images could not be processed.")
+
             messages.success(request, 'Product added successfully!')
             return redirect('seller_products')
         else:
@@ -617,39 +659,70 @@ def cart_summary_view(request):
 
 # Category views
 
+def organic_view(request):
+    qs = Product.objects.filter(category='organic', is_active=True)
+    sub = request.GET.get('sub')
+    if sub:
+        qs = qs.filter(subcategory=sub)
+    products = qs[:12]
+    return render(request, 'organic.html', {'products': products, 'selected_subcategory': sub})
+
+
 def electronics_view(request):
-    electronics_products = Product.objects.filter(category='electronics', is_active=True)
-    return render(request, 'electronics.html', {'products': electronics_products})
+    qs = Product.objects.filter(category='electronics', is_active=True)
+    sub = request.GET.get('sub')
+    if sub:
+        qs = qs.filter(subcategory=sub)
+    return render(request, 'electronics.html', {'products': qs, 'selected_subcategory': sub})
 
 
 def fashion_view(request):
-    fashion_products = Product.objects.filter(category='fashion', is_active=True)
-    return render(request, 'fashion.html', {'products': fashion_products})
+    qs = Product.objects.filter(category='fashion', is_active=True)
+    sub = request.GET.get('sub')
+    if sub:
+        qs = qs.filter(subcategory=sub)
+    return render(request, 'fashion.html', {'products': qs, 'selected_subcategory': sub})
 
 
 def home_view(request):
-    home_products = Product.objects.filter(category='home', is_active=True)
-    return render(request, 'home.html', {'products': home_products})
+    qs = Product.objects.filter(category='home', is_active=True)
+    sub = request.GET.get('sub')
+    if sub:
+        qs = qs.filter(subcategory=sub)
+    return render(request, 'home.html', {'products': qs, 'selected_subcategory': sub})
 
 
 def sports_view(request):
-    sports_products = Product.objects.filter(category='sports', is_active=True)
-    return render(request, 'sports.html', {'products': sports_products})
+    qs = Product.objects.filter(category='sports', is_active=True)
+    sub = request.GET.get('sub')
+    if sub:
+        qs = qs.filter(subcategory=sub)
+    return render(request, 'sports.html', {'products': qs, 'selected_subcategory': sub})
 
 
 def deals_view(request):
-    deals_products = Product.objects.filter(is_active=True)[:12]
+    deals_products = (
+        Product.objects.filter(is_active=True)
+        .filter(Q(category='deals') | Q(subcategory='flash_sale'))
+        .order_by('-updated_at')
+    )
     return render(request, 'deals.html', {'products': deals_products})
 
 
 def beauty_view(request):
-    beauty_products = Product.objects.filter(category='beauty', is_active=True)
-    return render(request, 'beauty.html', {'products': beauty_products})
+    qs = Product.objects.filter(category='beauty', is_active=True)
+    sub = request.GET.get('sub')
+    if sub:
+        qs = qs.filter(subcategory=sub)
+    return render(request, 'beauty.html', {'products': qs, 'selected_subcategory': sub})
 
 
 def automotive_view(request):
-    automotive_products = Product.objects.filter(category='automotive', is_active=True)
-    return render(request, 'automotive.html', {'products': automotive_products})
+    qs = Product.objects.filter(category='automotive', is_active=True)
+    sub = request.GET.get('sub')
+    if sub:
+        qs = qs.filter(subcategory=sub)
+    return render(request, 'automotive.html', {'products': qs, 'selected_subcategory': sub})
 
 
 # Place Order page (review + AJAX place)

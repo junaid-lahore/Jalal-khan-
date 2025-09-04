@@ -185,7 +185,7 @@
                             {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="Product Image" />{% else %}<img src="https://via.placeholder.com/300" alt="Product Image" />{% endif %}
                             <div class="flex-grow-1">
                                 <h5 class="mb-1">{{ item.product.name }}</h5>
-                                <p class="text-muted mb-0">Price: ${{ item.product.price }} | Qty: {{ item.quantity }}</p>
+                                <p class="text-muted mb-0">Price: Rs. {{ item.product.price }} | Qty: {{ item.quantity }}</p>
                             </div>
                         </div>
                         {% endfor %}
@@ -228,22 +228,22 @@
                     
                     <div class="summary-item">
                         <span>Subtotal</span>
-                        <span>${{ cart_subtotal }}</span>
+                        <span>Rs. {{ cart_subtotal }}</span>
                     </div>
                     
                     <div class="summary-item">
                         <span>Shipping</span>
-                        <span>${{ shipping_cost }}</span>
+                        <span>Rs. {{ shipping_cost }}</span>
                     </div>
                     
                     <div class="summary-item">
                         <span>Tax</span>
-                        <span>${{ tax_amount }}</span>
+                        <span>Rs. {{ tax_amount }}</span>
                     </div>
                     
                     <div class="summary-item summary-total">
                         <span>Total</span>
-                        <span>${{ cart_total }}</span>
+                        <span>Rs. {{ cart_total }}</span>
                     </div>
                     
                     <div class="form-check mb-3">
@@ -303,7 +303,7 @@
                         </div>
                         <div class="d-flex justify-content-between mb-3">
                             <span>Total Amount:</span>
-                            <span class="fw-bold" id="orderAmount">$0.00</span>
+                            <span class="fw-bold" id="orderAmount">Rs. 0.00</span>
                         </div>
                         <div class="d-flex justify-content-between">
                             <span>Payment Method:</span>
@@ -358,7 +358,7 @@
                     // Update modal with order details
                     document.getElementById('orderId').textContent = data.order_number;
                     document.getElementById('orderDate').textContent = data.order_date;
-                    document.getElementById('orderAmount').textContent = `$${data.total_amount}`;
+                    document.getElementById('orderAmount').textContent = `Rs. ${data.total_amount}`;
                     document.getElementById('orderEmail').textContent = data.customer_email;
 
                     // Show confirmation modal

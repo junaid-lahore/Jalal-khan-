@@ -15,7 +15,7 @@
                             <h5>Order Information</h5>
                             <p><strong>Order Number:</strong> {{ order.order_number }}</p>
                             <p><strong>Order Date:</strong> {{ order.created_at|date:"F d, Y" }}</p>
-                            <p><strong>Total Amount:</strong> ${{ order.total_amount|floatformat:2 }}</p>
+                            <p><strong>Total Amount:</strong> Rs. {{ order.total_amount|floatformat:2 }}</p>
                         </div>
                         <div class="col-md-6">
                             <h5>Current Status</h5>
@@ -89,7 +89,7 @@
                                     <tr>
                                         <td>{{ item.product.name }}</td>
                                         <td>{{ item.quantity }}</td>
-                                        <td>${{ item.total_price|floatformat:2 }}</td>
+                                        <td>Rs. {{ item.total_price|floatformat:2 }}</td>
                                     </tr>
                                     {% endfor %}
                                 </tbody>

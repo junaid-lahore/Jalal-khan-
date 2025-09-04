@@ -1,0 +1,219 @@
+{% load static %}
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organic Food - GlobalMart</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Top Header -->
+    <div class="bg-dark text-white py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <small class="me-4">📞 24/7 Customer Support: +1-800-SHOP-NOW</small>
+                    <small>🚚 Free shipping on orders over Rs. 50</small>
+                </div>
+                <div class="col-md-4 text-end">
+                    <small class="me-2">Follow us:</small>
+                    <a href="#" class="text-white me-2">📘</a>
+                    <a href="#" class="text-white me-2">🐦</a>
+                    <a href="#" class="text-white">📷</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="bg-white border-bottom sticky-top">
+        <div class="container">
+            <div class="row align-items-center py-3">
+                <!-- Logo -->
+                <div class="col-md-3">
+                    <a href="{% url 'index' %}" class="text-decoration-none d-flex align-items-center">
+                        <div class="bg-gradient rounded p-2 me-3" style="background: linear-gradient(45deg, #16a34a, #22c55e);">
+                            <i class="bi bi-flower1 text-white fs-4"></i>
+                        </div>
+                        <div>
+                            <h1 class="h3 mb-0 text-dark">GlobalMart</h1>
+                            <small class="text-muted">Shop Worldwide</small>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search organic food..." id="searchInput">
+                        <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Actions -->
+                <div class="col-md-3">
+                    <div class="d-flex justify-content-end align-items-center">
+                        <button class="btn btn-outline-secondary btn-sm me-2" disabled>
+                            <i class="bi bi-heart"></i>
+                        </button>
+                        <a href="{% url 'cart' %}" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-cart"></i>
+                            <span id="cartCount" class="badge bg-primary ms-1">{{ cart_count|default:"0" }}</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="container mt-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Organic Food</li>
+        </ol>
+    </nav>
+
+    <!-- Organic Hero -->
+    <section class="bg-gradient text-white py-5" style="background: linear-gradient(135deg, #16a34a, #22c55e);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">🌿 Organic Food Market</h1>
+                    <p class="lead mb-4">Fresh, natural, and healthy products for your everyday life</p>
+                    <div class="d-flex gap-3 mb-4">
+                        <span class="badge bg-white text-success fs-6">{{ products.count }}+ Products</span>
+                        <span class="badge bg-white text-success fs-6">100% Natural</span>
+                        <span class="badge bg-white text-success fs-6">Best Quality</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=800&h=500&fit=crop&auto=format" 
+                         alt="Organic Food" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="text-muted">Showing {{ products.count }} results for Organic Food</span>
+            </div>
+            <div class="btn-group" role="group" aria-label="Subcategory filters">
+                <a href="{% url 'organic' %}" class="btn btn-outline-success btn-sm {% if not selected_subcategory %}active{% endif %}">All</a>
+                <a href="{% url 'organic' %}?sub=desi_ghee" class="btn btn-outline-success btn-sm {% if selected_subcategory == 'desi_ghee' %}active{% endif %}">Desi Ghee</a>
+                <a href="{% url 'organic' %}?sub=honey" class="btn btn-outline-success btn-sm {% if selected_subcategory == 'honey' %}active{% endif %}">Honey</a>
+                <a href="{% url 'organic' %}?sub=noodles" class="btn btn-outline-success btn-sm {% if selected_subcategory == 'noodles' %}active{% endif %}">Noodles</a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="position-relative">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <img src="{% static 'placeholder.svg' %}" class="card-img-top" alt="No image available" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                        {% if product.stock_quantity == 0 %}
+                        <span class="position-absolute top-0 start-0 badge bg-danger m-2">Out of Stock</span>
+                        {% elif product.stock_quantity < 5 %}
+                        <span class="position-absolute top-0 start-0 badge bg-warning m-2">Low Stock</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <h6 class="card-title">{{ product.name }}</h6>
+                        <p class="text-muted small">{{ product.description|truncatewords:10 }}</p>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="text-warning me-2">★★★★☆</div>
+                            <small class="text-muted">(4.5) 0 reviews</small>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="h6 text-success">Rs. {{ product.price }}</span>
+                            <div class="d-flex align-items-center">
+                                <a href="{% url 'product_detail' product.id %}" class="btn btn-outline-secondary btn-sm me-2" title="View">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                {% if product.stock_quantity > 0 %}
+                                <button class="btn btn-success btn-sm add-to-cart" data-product-id="{{ product.id }}">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                                {% else %}
+                                <button class="btn btn-secondary btn-sm" disabled>
+                                    <i class="bi bi-cart-x"></i>
+                                </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="text-muted">
+                    <i class="bi bi-search display-1"></i>
+                    <h4 class="mt-3">No organic products found</h4>
+                    <p>Check back later for new organic products!</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% csrf_token %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product-id');
+                    fetch(`/add-to-cart/${productId}/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-CSRFToken': csrfToken
+                        },
+                        body: JSON.stringify({})
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const cartCountEl = document.getElementById('cartCount');
+                            if (cartCountEl) cartCountEl.textContent = data.cart_count;
+                            const alertDiv = document.createElement('div');
+                            alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+                            alertDiv.style.top = '20px';
+                            alertDiv.style.right = '20px';
+                            alertDiv.style.zIndex = '9999';
+                            alertDiv.innerHTML = `${data.message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+                            document.body.appendChild(alertDiv);
+                            setTimeout(() => alertDiv.remove(), 3000);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

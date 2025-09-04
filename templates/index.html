@@ -20,11 +20,11 @@
             <div class="row align-items-center">
                 <div class="col-md-8">
                     <small class="me-4">📞 24/7 Customer Support: +1-800-SHOP-NOW</small>
-                    <small>🚚 Free shipping on orders over $50</small>
+                    <small>🚚 Free shipping on orders over Rs. 50</small>
                 </div>
                 <div class="col-md-4 text-end">
                     <small class="me-2">Follow us:</small>
-                    <a href="#" class="text-white me-2">📘</a>
+                    <a href="#" class="text-white me-2">����</a>
                     <a href="#" class="text-white me-2">🐦</a>
                     <a href="#" class="text-white">📷</a>
                 </div>
@@ -95,15 +95,14 @@
                     <div class="collapse navbar-collapse">
                         <ul class="navbar-nav me-auto">
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="{% url 'electronics' %}" data-bs-toggle="dropdown">
-                                    <i class="bi bi-lightning"></i> Electronics
+                                <a class="nav-link dropdown-toggle" href="{% url 'organic' %}" data-bs-toggle="dropdown">
+                                    <i class="bi bi-flower1"></i> Organic Food
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">All Electronics</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">Smartphones</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">Laptops</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">Headphones</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'electronics' %}">Gaming</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'organic' %}">All Organic Food</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'organic' %}?sub=desi_ghee">Desi Ghee</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'organic' %}?sub=honey">Honey</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'organic' %}?sub=noodles">Noodles</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">
@@ -111,23 +110,23 @@
                                     <i class="bi bi-bag"></i> Fashion
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">All Fashion</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">Men's Clothing</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">Women's Clothing</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">Shoes</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'fashion' %}">Accessories</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'fashion' %}?sub=artificial_jewellery">Artificial Jewellery</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="{% url 'home' %}" data-bs-toggle="dropdown">
-                                    <i class="bi bi-house"></i> Home & Living
+                                    <i class="bi bi-bucket"></i> Cleaning Products
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'home' %}">All Home</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'home' %}">Furniture</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'home' %}">Decor</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'home' %}">Kitchen</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'home' %}">Appliances</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}?sub=detergents">Detergents</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}?sub=dishwash">Dishwash</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}?sub=floor_cleaner">Floor Cleaner</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}?sub=bathroom_cleaner">Bathroom Cleaner</a></li>
+                                </ul>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="{% url 'home' %}">All Cleaning Products</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}">Surf</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'home' %}">Dish Washing Liquid</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item dropdown">
@@ -149,11 +148,13 @@
                             <li class="nav-item">
                                 {% if user.is_authenticated %}
                                 <a class="nav-link text-success fw-bold" href="{% url 'seller_dashboard' %}">
-                                {% else %}
-                                <a class="nav-link text-success fw-bold" href="{% url 'register' %}">
-                                {% endif %}
                                     <i class="bi bi-building"></i> Sell on GlobalMart
                                 </a>
+                                {% else %}
+                                <a class="nav-link text-success fw-bold" href="{% url 'register' %}">
+                                    <i class="bi bi-building"></i> Sell on GlobalMart
+                                </a>
+                                {% endif %}
                             </li>
                         </ul>
                     </div>
@@ -169,17 +170,17 @@
             <div class="row align-items-center min-vh-50">
                 <div class="col-lg-6">
                     <div class="hero-content">
-                        <h1 class="display-4 fw-bold mb-4">Global Shopping Made Easy</h1>
-                        <p class="lead mb-4">Discover millions of products from sellers worldwide</p>
+                        <h1 class="display-4 fw-bold mb-4">A Halal & Trusted Marketplace for the Ummah</h1>
+                        <p class="lead mb-4">Shop authentic, ethical, and high-quality products directly from the Muslim world</p>
 
                         <div class="d-flex align-items-center mb-4">
                             <div class="me-4">
                                 <i class="bi bi-geo-alt"></i>
-                                <span>Delivering to United States</span>
+                                <span>We deliver anywhere in pakistan</span>
                             </div>
                             <div>
-                                <i class="bi bi-globe"></i>
-                                <span>200+ Countries</span>
+                                <i class=""></i>
+                                <span></span>
                             </div>
                         </div>
 
@@ -206,57 +207,27 @@
                 </div>
                 <div class="col-lg-6 d-none d-lg-block">
                     <div class="row g-3">
-                        <div class="col-6">
+                        <div class="col-12">
                             <div class="card bg-white bg-opacity-10 text-white text-center">
                                 <div class="card-body">
-                                    <div class="fs-1 mb-2">🇺🇸</div>
-                                    <div class="fw-bold">500K+</div>
-                                    <small>USA</small>
+                                    <div class="fs-1 mb-2">🇵🇰</div>
+                                    <div class="fw-bold">Pakistan Only</div>
+                                    <small>Fast nationwide delivery</small>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6">
-                            <div class="card bg-white bg-opacity-10 text-white text-center">
+                        <div class="col-12">
+                            <div class="card bg-white bg-opacity-10 text-white">
                                 <div class="card-body">
-                                    <div class="fs-1 mb-2">🇨🇳</div>
-                                    <div class="fw-bold">800K+</div>
-                                    <small>China</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card bg-white bg-opacity-10 text-white text-center">
-                                <div class="card-body">
-                                    <div class="fs-1 mb-2">🇩🇪</div>
-                                    <div class="fw-bold">200K+</div>
-                                    <small>Germany</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card bg-white bg-opacity-10 text-white text-center">
-                                <div class="card-body">
-                                    <div class="fs-1 mb-2">🇬🇧</div>
-                                    <div class="fw-bold">150K+</div>
-                                    <small>UK</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card bg-white bg-opacity-10 text-white text-center">
-                                <div class="card-body">
-                                    <div class="fs-1 mb-2">🇯🇵</div>
-                                    <div class="fw-bold">300K+</div>
-                                    <small>Japan</small>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card bg-white bg-opacity-10 text-white text-center">
-                                <div class="card-body">
-                                    <div class="fs-1 mb-2">🇰🇷</div>
-                                    <div class="fw-bold">180K+</div>
-                                    <small>Korea</small>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div class="fs-2 me-3">🛡️</div>
+                                        <div class="fw-bold">Trusted & Secure</div>
+                                    </div>
+                                    <ul class="list-unstyled mb-0 small">
+                                        <li class="d-flex align-items-center mb-1"><i class="bi bi-check-circle text-success me-2"></i> Verified Sellers</li>
+                                        <li class="d-flex align-items-center mb-1"><i class="bi bi-check-circle text-success me-2"></i> Buyer Protection</li>
+                                        <li class="d-flex align-items-center"><i class="bi bi-check-circle text-success me-2"></i> 24/7 Support</li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -387,150 +358,52 @@
         </div>
 
         <div class="row g-4">
+            {% for p in flash_deals %}
             <div class="col-lg-3 col-md-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="position-relative">
-                        <img src="{% static 'images/product-headphones.jpg' %}" 
-                             class="card-img-top" alt="Product" style="height: 200px; object-fit: cover;"
-                             onerror="this.src='https://via.placeholder.com/300x200/2563eb/ffffff?text=Headphones'">
-                        <span class="position-absolute top-0 start-0 badge bg-danger m-2">50% OFF</span>
-                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
+                        {% if p.image %}
+                        <img src="{{ p.image.url }}" class="card-img-top" alt="{{ p.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <img src="{% static 'placeholder.svg' %}" class="card-img-top" alt="{{ p.name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <span class="position-absolute top-0 start-0 badge bg-danger m-2">Flash Deal</span>
+                        {% if p.flash_deal_ends_at %}
+                        <span class="position-absolute top-0 end-0 badge bg-dark bg-opacity-75 m-2">
+                            Ends in <span class="deal-countdown" data-end='{{ p.flash_deal_ends_at|date:"c" }}'>--:--:--</span>
+                        </span>
+                        {% endif %}
+                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle" style="top: 40px !important;">
                             <i class="bi bi-heart"></i>
                         </button>
                     </div>
                     <div class="card-body">
-                        <h6 class="card-title">Wireless Headphones</h6>
+                        <h6 class="card-title">{{ p.name }}</h6>
                         <div class="d-flex align-items-center mb-2">
-                            <div class="text-warning me-2">
-                                ★★★★★
-                            </div>
-                            <small class="text-muted">(4.8)</small>
+                            <div class="text-warning me-2">★★★★☆</div>
+                            <small class="text-muted">(New)</small>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="h6 text-primary">$49.99</span>
-                                <small class="text-muted text-decoration-line-through ms-2">$99.99</small>
-                            </div>
+                            <span class="h6 text-primary">Rs. {{ p.price }}</span>
                             <div class="d-flex gap-2">
-                                <button class="btn btn-outline-primary btn-sm">
-                                    View
-                                </button>
-                                <button class="btn btn-primary btn-sm">
+                                <a href="{% url 'product_detail' p.id %}" class="btn btn-outline-primary btn-sm">View</a>
+                                {% if p.stock_quantity > 0 %}
+                                <button class="btn btn-primary btn-sm add-to-cart" data-product-id="{{ p.id }}">
                                     <i class="bi bi-cart-plus"></i>
                                 </button>
+                                {% else %}
+                                <button class="btn btn-secondary btn-sm" disabled>
+                                    <i class="bi bi-cart-x"></i>
+                                </button>
+                                {% endif %}
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="position-relative">
-                        <img src="{% static 'images/product-watch.jpg' %}" 
-                             class="card-img-top" alt="Product" style="height: 200px; object-fit: cover;"
-                             onerror="this.src='https://via.placeholder.com/300x200/2563eb/ffffff?text=Smart+Watch'">
-                        <span class="position-absolute top-0 start-0 badge bg-danger m-2">30% OFF</span>
-                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
-                            <i class="bi bi-heart"></i>
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <h6 class="card-title">Smart Watch</h6>
-                        <div class="d-flex align-items-center mb-2">
-                            <div class="text-warning me-2">
-                                ★★★★☆
-                            </div>
-                            <small class="text-muted">(4.7)</small>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="h6 text-primary">$199.99</span>
-                                <small class="text-muted text-decoration-line-through ms-2">$299.99</small>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <button class="btn btn-outline-primary btn-sm">
-                                    View
-                                </button>
-                                <button class="btn btn-primary btn-sm">
-                                    <i class="bi bi-cart-plus"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="position-relative">
-                        <img src="{% static 'images/product-laptop.jpg' %}" 
-                             class="card-img-top" alt="Product" style="height: 200px; object-fit: cover;"
-                             onerror="this.src='https://via.placeholder.com/300x200/2563eb/ffffff?text=Laptop'">
-                        <span class="position-absolute top-0 start-0 badge bg-danger m-2">25% OFF</span>
-                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
-                            <i class="bi bi-heart"></i>
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <h6 class="card-title">Laptop</h6>
-                        <div class="d-flex align-items-center mb-2">
-                            <div class="text-warning me-2">
-                                ★★★★★
-                            </div>
-                            <small class="text-muted">(4.9)</small>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="h6 text-primary">$899.99</span>
-                                <small class="text-muted text-decoration-line-through ms-2">$1199.99</small>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <button class="btn btn-outline-primary btn-sm">
-                                    View
-                                </button>
-                                <button class="btn btn-primary btn-sm">
-                                    <i class="bi bi-cart-plus"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="position-relative">
-                        <img src="{% static 'images/product-headset.jpg' %}" 
-                             class="card-img-top" alt="Product" style="height: 200px; object-fit: cover;"
-                             onerror="this.src='https://via.placeholder.com/300x200/2563eb/ffffff?text=Gaming+Headset'">
-                        <span class="position-absolute top-0 start-0 badge bg-danger m-2">40% OFF</span>
-                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
-                            <i class="bi bi-heart"></i>
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <h6 class="card-title">Gaming Headset</h6>
-                        <div class="d-flex align-items-center mb-2">
-                            <div class="text-warning me-2">
-                                ★★★★☆
-                            </div>
-                            <small class="text-muted">(4.6)</small>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="h6 text-primary">$79.99</span>
-                                <small class="text-muted text-decoration-line-through ms-2">$129.99</small>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <button class="btn btn-outline-primary btn-sm">
-                                    View
-                                </button>
-                                <button class="btn btn-primary btn-sm">
-                                    <i class="bi bi-cart-plus"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">No flash deals yet</div>
+            {% endfor %}
         </div>
     </section>
 
@@ -759,106 +632,46 @@
         </div>
 
         <div class="row g-4">
+            {% for p in recommended_products %}
             <div class="col-lg-3 col-md-6">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="position-relative">
-                        <img src="{% static 'images/product-headphones-2.jpg' %}" 
-                             class="card-img-top" alt="Product" style="height: 200px; object-fit: cover;"
-                             onerror="this.src='https://via.placeholder.com/300x200/2563eb/ffffff?text=Premium+Headphones'">
+                        {% if p.image %}
+                        <img src="{{ p.image.url }}" class="card-img-top" alt="{{ p.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <img src="{% static 'placeholder.svg' %}" class="card-img-top" alt="{{ p.name }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
                         <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
                             <i class="bi bi-heart"></i>
                         </button>
                     </div>
                     <div class="card-body">
-                        <h6 class="card-title">Premium Headphones</h6>
-                        <div class="d-flex align-items-center mb-2">
-                            <div class="text-warning me-2">★★★★★</div>
-                            <small class="text-muted">(4.8)</small>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">$89.99</span>
-                            <button class="btn btn-primary btn-sm">
-                                <i class="bi bi-cart-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="position-relative">
-                        <img src="{% static 'images/product-watch-2.jpg' %}" 
-                             class="card-img-top" alt="Product" style="height: 200px; object-fit: cover;"
-                             onerror="this.src='https://via.placeholder.com/300x200/2563eb/ffffff?text=Smart+Fitness+Watch'">
-                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
-                            <i class="bi bi-heart"></i>
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <h6 class="card-title">Smart Fitness Watch</h6>
+                        <h6 class="card-title">{{ p.name }}</h6>
                         <div class="d-flex align-items-center mb-2">
                             <div class="text-warning me-2">★★★★☆</div>
-                            <small class="text-muted">(4.7)</small>
+                            <small class="text-muted">(New)</small>
                         </div>
                         <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">$249.99</span>
-                            <button class="btn btn-primary btn-sm">
-                                <i class="bi bi-cart-plus"></i>
-                            </button>
+                            <span class="h6 text-primary">Rs. {{ p.price }}</span>
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'product_detail' p.id %}" class="btn btn-outline-primary btn-sm">View</a>
+                                {% if p.stock_quantity > 0 %}
+                                <button class="btn btn-primary btn-sm add-to-cart" data-product-id="{{ p.id }}">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                                {% else %}
+                                <button class="btn btn-secondary btn-sm" disabled>
+                                    <i class="bi bi-cart-x"></i>
+                                </button>
+                                {% endif %}
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="position-relative">
-                        <img src="{% static 'images/product-laptop-2.jpg' %}" 
-                             class="card-img-top" alt="Product" style="height: 200px; object-fit: cover;"
-                             onerror="this.src='https://via.placeholder.com/300x200/2563eb/ffffff?text=Gaming+Laptop'">
-                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
-                            <i class="bi bi-heart"></i>
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <h6 class="card-title">Gaming Laptop</h6>
-                        <div class="d-flex align-items-center mb-2">
-                            <div class="text-warning me-2">★★★★★</div>
-                            <small class="text-muted">(4.9)</small>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">$1299.99</span>
-                            <button class="btn btn-primary btn-sm">
-                                <i class="bi bi-cart-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="position-relative">
-                        <img src="{% static 'images/product-speaker.jpg' %}" 
-                             class="card-img-top" alt="Product" style="height: 200px; object-fit: cover;"
-                             onerror="this.src='https://via.placeholder.com/300x200/2563eb/ffffff?text=Wireless+Speaker'">
-                        <button class="position-absolute top-0 end-0 btn btn-light btn-sm m-2 rounded-circle">
-                            <i class="bi bi-heart"></i>
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <h6 class="card-title">Wireless Speaker</h6>
-                        <div class="d-flex align-items-center mb-2">
-                            <div class="text-warning me-2">★★★★☆</div>
-                            <small class="text-muted">(4.6)</small>
-                        </div>
-                        <div class="d-flex align-items-center justify-content-between">
-                            <span class="h6 text-primary">$159.99</span>
-                            <button class="btn btn-primary btn-sm">
-                                <i class="bi bi-cart-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">No recommendations yet</div>
+            {% endfor %}
         </div>
     </section>
 
@@ -1135,9 +948,7 @@
                     <div class="d-flex align-items-center gap-4 small text-muted">
                         <span>© 2024 GlobalMart. All rights reserved.</span>
                         <div class="d-flex align-items-center gap-3">
-                            <span>🇺🇸 USA: 500K+</span>
-                            <span>🇨🇳 China: 800K+</span>
-                            <span>🇩🇪 Germany: 200K+</span>
+                            <span>🇵🇰 Pakistan: 1M+</span>
                         </div>
                     </div>
                 </div>
@@ -1154,6 +965,64 @@
             </div>
         </div>
     </footer>
+
+    {% csrf_token %}
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tokenEl = document.querySelector('[name=csrfmiddlewaretoken]');
+        const csrfToken = tokenEl ? tokenEl.value : '';
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                fetch(`/add-to-cart/${productId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const cartCountEl = document.getElementById('cartCount');
+                        if (cartCountEl) cartCountEl.textContent = data.cart_count;
+                        const alertDiv = document.createElement('div');
+                        alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+                        alertDiv.style.top = '20px';
+                        alertDiv.style.right = '20px';
+                        alertDiv.style.zIndex = '9999';
+                        alertDiv.innerHTML = `${data.message}<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button>`;
+                        document.body.appendChild(alertDiv);
+                        setTimeout(() => alertDiv.remove(), 3000);
+                    }
+                });
+            });
+        });
+
+        function formatRemaining(ms){
+            if (ms <= 0) return '00:00:00';
+            const totalSec = Math.floor(ms / 1000);
+            const h = String(Math.floor(totalSec / 3600)).padStart(2,'0');
+            const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2,'0');
+            const s = String(totalSec % 60).padStart(2,'0');
+            return `${h}:${m}:${s}`;
+        }
+        function updateCountdowns(){
+            const now = new Date();
+            document.querySelectorAll('.deal-countdown').forEach(el => {
+                const endStr = el.getAttribute('data-end');
+                if (!endStr) return;
+                const end = new Date(endStr);
+                const diff = end - now;
+                el.textContent = formatRemaining(diff);
+            });
+        }
+        updateCountdowns();
+        setInterval(updateCountdowns, 1000);
+    });
+    </script>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

@@ -159,6 +159,22 @@
                                     {% endif %}
                                 </div>
 
+                                <div class="col-md-6">
+                                    <label for="{{ form.subcategory.id_for_label }}" class="form-label fw-bold">Subcategory</label>
+                                    {{ form.subcategory }}
+                                    {% if form.subcategory.errors %}
+                                    <div class="text-danger small">{{ form.subcategory.errors }}</div>
+                                    {% endif %}
+                                    <div class="form-text">Appears when category has subcategories (e.g., Organic Food)</div>
+                                </div>
+
+                                <!-- Flash Deal Settings -->
+                                <div class="col-md-6" id="flashFields" style="display: none;">
+                                    <label for="{{ form.flash_deal_ends_at.id_for_label }}" class="form-label fw-bold">Flash Deal Ends At</label>
+                                    {{ form.flash_deal_ends_at }}
+                                    <div class="form-text">Set end time for limited-time flash deals</div>
+                                </div>
+
                                 <!-- Stock Quantity -->
                                 <div class="col-md-6">
                                     <label for="{{ form.stock_quantity.id_for_label }}" class="form-label fw-bold">Stock Quantity *</label>
@@ -170,12 +186,22 @@
 
                                 <!-- Product Image -->
                                 <div class="col-md-6">
-                                    <label for="{{ form.image.id_for_label }}" class="form-label fw-bold">Product Image</label>
+                                    <label for="{{ form.image.id_for_label }}" class="form-label fw-bold">Cover Image</label>
                                     {{ form.image }}
                                     {% if form.image.errors %}
                                     <div class="text-danger small">{{ form.image.errors }}</div>
                                     {% endif %}
-                                    <div class="form-text">Upload a clear image of your product (optional)</div>
+                                    <div class="form-text">Optional cover image for listings</div>
+                                </div>
+
+                                <!-- Additional Images -->
+                                <div class="col-md-6">
+                                    <label for="{{ form.images.id_for_label }}" class="form-label fw-bold">Additional Images</label>
+                                    {{ form.images }}
+                                    {% if form.images.errors %}
+                                    <div class="text-danger small">{{ form.images.errors }}</div>
+                                    {% endif %}
+                                    <div class="form-text">You can select multiple images</div>
                                 </div>
 
                                 <!-- Description -->
@@ -185,7 +211,34 @@
                                     {% if form.description.errors %}
                                     <div class="text-danger small">{{ form.description.errors }}</div>
                                     {% endif %}
-                                    <div class="form-text">Provide a detailed description of your product</div>
+                                </div>
+
+                                <!-- Key Features -->
+                                <div class="col-12">
+                                    <label for="{{ form.key_features.id_for_label }}" class="form-label fw-bold">Key Features</label>
+                                    {{ form.key_features }}
+                                    {% if form.key_features.errors %}
+                                    <div class="text-danger small">{{ form.key_features.errors }}</div>
+                                    {% endif %}
+                                    <div class="form-text">List features, one per line</div>
+                                </div>
+
+                                <!-- Specifications -->
+                                <div class="col-12">
+                                    <label for="{{ form.specifications.id_for_label }}" class="form-label fw-bold">Specifications</label>
+                                    {{ form.specifications }}
+                                    {% if form.specifications.errors %}
+                                    <div class="text-danger small">{{ form.specifications.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Shipping Info -->
+                                <div class="col-12">
+                                    <label for="{{ form.shipping_info.id_for_label }}" class="form-label fw-bold">Shipping</label>
+                                    {{ form.shipping_info }}
+                                    {% if form.shipping_info.errors %}
+                                    <div class="text-danger small">{{ form.shipping_info.errors }}</div>
+                                    {% endif %}
                                 </div>
 
                                 <!-- Form Actions -->
@@ -252,5 +305,82 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{% static 'js/main.js' %}"></script>
+    <script>
+      (function(){
+        const subMap = {
+          organic: [
+            {value: '', label: 'Select Subcategory'},
+            {value: 'desi_ghee', label: 'Desi Ghee'},
+            {value: 'honey', label: 'Honey'},
+            {value: 'noodles', label: 'Noodles'}
+          ],
+          fashion: [
+            {value: '', label: 'Select Subcategory'},
+            {value: 'artificial_jewellery', label: 'Artificial Jewellery'}
+          ],
+          sports: [
+            {value: '', label: 'Select Subcategory'},
+            {value: 'fitness', label: 'Fitness'},
+            {value: 'outdoor', label: 'Outdoor'},
+            {value: 'team_sports', label: 'Team Sports'}
+          ],
+          home: [
+            {value: '', label: 'Select Subcategory'},
+            {value: 'detergents', label: 'Detergents'},
+            {value: 'dishwash', label: 'Dishwash'},
+            {value: 'floor_cleaner', label: 'Floor Cleaner'},
+            {value: 'bathroom_cleaner', label: 'Bathroom Cleaner'}
+          ],
+          beauty: [
+            {value: '', label: 'Select Subcategory'},
+            {value: 'skincare', label: 'Skincare'},
+            {value: 'makeup', label: 'Makeup'},
+            {value: 'haircare', label: 'Hair Care'},
+            {value: 'fragrance', label: 'Fragrance'}
+          ],
+          automotive: [
+            {value: '', label: 'Select Subcategory'},
+            {value: 'car_accessories', label: 'Car Accessories'},
+            {value: 'bike_accessories', label: 'Bike Accessories'},
+            {value: 'lubricants', label: 'Lubricants & Oils'},
+            {value: 'car_care', label: 'Car Care'}
+          ],
+          electronics: [
+            {value: '', label: 'Select Subcategory'},
+            {value: 'mobiles', label: 'Mobiles'},
+            {value: 'laptops', label: 'Laptops'},
+            {value: 'audio', label: 'Audio'},
+            {value: 'accessories', label: 'Accessories'}
+          ],
+          deals: [
+            {value: '', label: 'Select Subcategory'},
+            {value: 'flash_sale', label: 'Flash Sale'},
+            {value: 'clearance', label: 'Clearance'}
+          ]
+        };
+        const cat = document.getElementById('{{ form.category.id_for_label }}');
+        const sub = document.getElementById('{{ form.subcategory.id_for_label }}');
+        function updateSubs(){
+          const opts = subMap[cat.value] || [{value:'',label:'No subcategories'}];
+          sub.innerHTML = '';
+          opts.forEach(o=>{
+            const opt = document.createElement('option');
+            opt.value = o.value; opt.textContent = o.label; sub.appendChild(opt);
+          });
+          updateFlashVisibility();
+        }
+        function updateFlashVisibility(){
+          const show = (cat.value === 'deals') || (sub.value === 'flash_sale');
+          const el = document.getElementById('flashFields');
+          if (el) el.style.display = show ? 'block' : 'none';
+        }
+        if (cat && sub) {
+          cat.addEventListener('change', updateSubs);
+          sub.addEventListener('change', updateFlashVisibility);
+          updateSubs();
+          updateFlashVisibility();
+        }
+      })();
+    </script>
 </body>
 </html>
