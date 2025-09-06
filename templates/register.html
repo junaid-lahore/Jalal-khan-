@@ -30,7 +30,7 @@
                     </a>
                 </div>
                 <div class="col-md-6 text-end">
-                    <a href="{% url 'register' %}" class="btn btn-outline-primary me-2">Sign In</a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary me-2">Login</a>
                     <a href="{% url 'index' %}" class="btn btn-secondary">
                         <i class="bi bi-arrow-left"></i> Back to Home
                     </a>
@@ -47,7 +47,7 @@
                     <div class="bg-white rounded-4 shadow-lg p-5">
                         <div class="text-center mb-4">
                             <h2 class="fw-bold">Create Your Account</h2>
-                            <p class="text-muted">Join millions of shoppers worldwide</p>
+                            <p class="text-muted">Join millions of shoppers in Pakistan</p>
                         </div>
 
                         <form method="POST" action="{% url 'register' %}">
@@ -82,11 +82,7 @@
                                     <label for="country" class="form-label">Country</label>
                                     <select class="form-select" id="country" required>
                                         <option value="">Select Country</option>
-                                        <option value="US">United States</option>
-                                        <option value="CA">Canada</option>
-                                        <option value="UK">United Kingdom</option>
-                                        <option value="DE">Germany</option>
-                                        <option value="FR">France</option>
+                                        <option value="US">Pakistan</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6 mb-3">
@@ -116,8 +112,8 @@
 
                             <div class="text-center">
                                 <p class="text-muted">
-                                    Already have an account? 
-                                    <a href="{% url 'register' %}" class="text-decoration-none fw-bold">Sign In</a>
+                                    Already have an account?
+                                    <a href="{% url 'login' %}" class="text-decoration-none fw-bold">Login</a>
                                 </p>
                             </div>
                         </form>

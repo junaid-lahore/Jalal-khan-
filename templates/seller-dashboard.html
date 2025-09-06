@@ -202,22 +202,8 @@
                                             <p class="mb-0">{{ seller_profile.phone_number }}</p>
                                         </div>
                                         <div class="mb-3">
-                                            <label class="fw-bold text-muted">Country</label>
-                                            <p class="mb-0">{{ seller_profile.country }}</p>
-                                        </div>
-                                        <div class="mb-3">
                                             <label class="fw-bold text-muted">Business Address</label>
                                             <p class="mb-0">{{ seller_profile.business_address }}</p>
-                                        </div>
-                                        <div class="mb-3">
-                                            <label class="fw-bold text-muted">Product Categories</label>
-                                            <p class="mb-0">
-                                                {% for category in seller_profile.product_categories %}
-                                                    <span class="badge bg-primary me-1">{{ category }}</span>
-                                                {% empty %}
-                                                    No categories selected
-                                                {% endfor %}
-                                            </p>
                                         </div>
                                     </div>
                                 </div>

@@ -2,7 +2,7 @@ from django import forms
 from .models import SellerProfile, Product
 
 class SellerRegistrationForm(forms.ModelForm):
-    # Use a custom field for product categories to handle multiple selection properly
+    
     product_categories = forms.MultipleChoiceField(
         choices=SellerProfile.PRODUCT_CATEGORIES,
         widget=forms.SelectMultiple(attrs={
@@ -13,13 +13,13 @@ class SellerRegistrationForm(forms.ModelForm):
     
     class Meta:
         model = SellerProfile
+
         fields = [
             'business_name', 
             'business_type', 
             'contact_name', 
             'contact_email', 
             'phone_number', 
-            'country', 
             'business_address', 
             'product_categories'
         ]
@@ -43,9 +43,6 @@ class SellerRegistrationForm(forms.ModelForm):
                 'class': 'form-control',
                 'placeholder': 'Enter phone number'
             }),
-            'country': forms.Select(attrs={
-                'class': 'form-select'
-            }),
             'business_address': forms.Textarea(attrs={
                 'class': 'form-control',
                 'rows': 3,
@@ -55,32 +52,23 @@ class SellerRegistrationForm(forms.ModelForm):
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Add custom choices for country field
-        self.fields['country'].choices = [
-            ('', 'Select Country'),
-            ('US', '🇺🇸 United States'),
-            ('CA', '🇨🇦 Canada'),
-            ('UK', '🇬🇧 United Kingdom'),
-            ('DE', '🇩🇪 Germany'),
-            ('CN', '🇨🇳 China'),
-        ]
+        # Remove country field if present
+        if 'country' in self.fields:
+            del self.fields['country']
         
         # Set initial values for product categories if editing existing profile
         if self.instance and self.instance.pk:
             self.fields['product_categories'].initial = self.instance.product_categories
     
     def save(self, commit=True):
-        # Convert the selected categories to JSON format before saving
         instance = super().save(commit=False)
         instance.product_categories = self.cleaned_data['product_categories']
         if commit:
             instance.save()
         return instance
 
-
 class MultiFileInput(forms.ClearableFileInput):
     allow_multiple_selected = True
-
 
 class MultiFileField(forms.FileField):
     def clean(self, data, initial=None):
